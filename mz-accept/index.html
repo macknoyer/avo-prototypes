@@ -11,9 +11,9 @@
 <meta name="theme-color" content="#f1f2f5">
 <title>Акцепт микрозайма</title>
 <meta name="description" content="Флоу микрозайма с витрины: «Узнайте свой лимит», расчёт, калькулятор, оффер, последний шаг, MyID, выдача. Прототип 1:1 по Figma «Section 1».">
-<link rel="stylesheet" href="kit/tokens.css?v=1796209429">
-<link rel="stylesheet" href="kit/proto.css?v=1796209429">
-<link rel="stylesheet" href="kit/components.css?v=1796209429">
+<link rel="stylesheet" href="kit/tokens.css?v=1796217735">
+<link rel="stylesheet" href="kit/proto.css?v=1796217735">
+<link rel="stylesheet" href="kit/components.css?v=1796217735">
 <link rel="stylesheet" href="css/start.css">
 <link rel="stylesheet" href="css/calc.css">
 <link rel="stylesheet" href="css/offer.css">
@@ -180,6 +180,8 @@
           <p class="group-label">Срок займа</p>
           <div class="terms-list" id="terms"></div>
         </div>
+        <!-- 14795:41470: под кнопкой — все сроки, кроме максимального (решение Ника 02.12.2026) -->
+        <button class="calc-more" id="terms-more" data-act="terms-more"><span>Другие предложения</span><img src="assets/calc-chevron-down.svg" alt=""></button>
       </div>
     </div>
     <div class="footer btn-combo is-white">
@@ -513,7 +515,7 @@
   <div class="toast" id="toast-unavailable" role="status"><div class="toast-pill is-alert"><p class="body-large-l-regular nowrap">Действие недоступно</p></div></div>
 </div>
 
-<script src="kit/proto.js?v=1796209429"></script>
+<script src="kit/proto.js?v=1796217735"></script>
 <script>
 const P = Proto;
 const $ = s => document.querySelector(s);
@@ -537,7 +539,8 @@ const termsFor = a => TERMS.filter(t => a <= t.max);
 const payFor = (t, a) => Math.round(a * t.k / 1000) * 1000;
 // Срок не предвыбран: его выбирает клиент, «Получить деньги» неактивна до выбора (решение Ника 18.11.2026).
 // Сумма предзаполнена одобренной — максимальной суммой оффера.
-const S = { amount: APPROVED, term: null, loading: false, editing: false, checks: [false, false, false, false, false] };
+// Видна только карточка максимального срока, остальные — под «Другие предложения» (решение Ника 02.12.2026, кадр 14795:41359).
+const S = { amount: APPROVED, term: null, more: false, loading: false, editing: false, checks: [false, false, false, false, false] };
 let lastValid = S.amount;
 const input = $('#amount');
 
@@ -545,7 +548,9 @@ function renderCalc() {
   if (document.activeElement !== input) input.value = S.amount ? P.fmt(S.amount) : '';
   const list = termsFor(S.amount);
   if (S.term && !list.some(t => t.m === S.term)) S.term = null;   // выбранный срок пропал после смены суммы — клиент выбирает заново
-  P.list($('#terms'), list, t => t.m, t => {
+  // TERMS идут от длинного к короткому: первый в списке — максимальный срок. Раскрытый список больше не сворачивается.
+  $('#terms-more').hidden = S.more || list.length < 2;
+  P.list($('#terms'), S.more ? list : list.slice(0, 1), t => t.m, t => {
     const on = t.m === S.term && !S.editing;
     const val = S.loading ? 'sk' : String(payFor(t, S.amount));
     return `<div class="cwl-concept" data-act="term" data-m="${t.m}">
@@ -599,6 +604,7 @@ input.addEventListener('proto:done', () => {
 });
 $('#s-calc .input-text').addEventListener('click', () => input.focus());
 P.on('term', el => { S.term = Number(el.dataset.m); renderCalc(); });
+P.on('terms-more', () => { S.more = true; renderCalc(); });
 
 /* ---------- 2. Оффер: бейдж «Деньги под защитой» открывает попап услуги; услуга не отключается — тост «Действие недоступно» ---------- */
 P.on('service-toggle', () => P.toast('unavailable'));
@@ -635,7 +641,7 @@ P.on('close-crediting', () => P.go('account', 'fade'));
 P.on('close-flow', () => { reset(); P.reset('showcase'); });
 
 /* ---------- состояния: карта экранов и сверка ---------- */
-const reset = o => { Object.assign(S, { amount: APPROVED, term: null, loading: false, editing: false, checks: [false, false, false, false, false] }, o || {}); lastValid = S.amount; renderCalc(); renderChecks(); };
+const reset = o => { Object.assign(S, { amount: APPROVED, term: null, more: false, loading: false, editing: false, checks: [false, false, false, false, false] }, o || {}); lastValid = S.amount; renderCalc(); renderChecks(); };
 const at = (id, o, before) => () => { reset(o); P.reset('showcase', null); P.go('mz-l2', null); P.go('calc', null); if (before) before.forEach(b => P.go(b, null)); if (id !== 'calc') P.go(id, null); };
 // Состояния после калькулятора открываются со стартовой суммой 10 000 000 и сроком 36 месяцев — как в кадре Figma.
 const PICK = { term: 36 };
@@ -643,8 +649,9 @@ P.states([
   { id: 'showcase', group: 'Витрина', title: 'Открыть новый продукт', figma: '14785:8761', node: '14785:8761', height: 941, apply: () => { reset(); P.reset('showcase', null); } },
   { id: 'mz-l2', group: 'Витрина', title: 'Узнайте свой лимит', figma: 'Микрозайм L2', node: '14785:40802', height: 844, apply: () => { reset(); P.reset('showcase', null); P.go('mz-l2', null); } },
   { id: 'calc-wait', group: 'Витрина', title: 'Рассчитываем ваши кредитные возможности', figma: '701 - 67', node: '14785:41263', height: 844, apply: () => { reset(); P.reset('showcase', null); P.go('mz-l2', null); P.go('calc-wait', null); } },
-  { id: 'calc', group: 'Выбор суммы', title: 'Ваше предложение: 10 000 000, срок не выбран', figma: '14598:32260', height: 844, apply: at('calc') },
-  { id: 'calc-term', group: 'Выбор суммы', title: 'Срок выбран (как в кадре Figma)', figma: '14598:32260', node: '14598:32260', height: 844, apply: at('calc', PICK) },
+  { id: 'calc', group: 'Выбор суммы', title: 'Ваше предложение: 10 000 000, срок не выбран', figma: '14795:41359', height: 844, apply: at('calc') },
+  { id: 'calc-term', group: 'Выбор суммы', title: 'Срок выбран, другие сроки свёрнуты', figma: '14795:41359', node: '14795:41359', height: 844, apply: at('calc', PICK) },
+  { id: 'calc-more', group: 'Выбор суммы', title: 'Другие предложения раскрыты', figma: '14598:32260', node: '14598:32260', height: 844, apply: at('calc', { ...PICK, more: true }) },
   { id: 'offer', group: 'Оффер', title: 'Принять условия кредита: сумма и срок из калькулятора', figma: '14598:34809', node: '14598:34809', height: 1572, apply: at('offer', PICK) },
   { id: 'service', group: 'Оффер', title: 'Услуга «Деньги под защитой» (попап)', figma: '14605:38039', node: '14605:38039', height: 1572, selector: '#sheet-service .sheet > :first-child', apply: p => { at('offer', PICK)(); p.openSheet('service'); } },
   { id: 'service-toast', group: 'Оффер', title: 'Действие недоступно (тост сверху)', figma: '14603:37837', node: '14603:37837', height: 1572, selector: '#toast-unavailable .toast-pill', apply: p => { at('offer', PICK)(); p.openSheet('service'); p.toast('unavailable', 2e9); } },
