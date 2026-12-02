@@ -11,14 +11,14 @@
 <meta name="theme-color" content="#f1f2f5">
 <title>Акцепт микрозайма</title>
 <meta name="description" content="Флоу микрозайма с витрины: «Узнайте свой лимит», расчёт, калькулятор, оффер, последний шаг, MyID, выдача. Прототип 1:1 по Figma «Section 1».">
-<link rel="stylesheet" href="kit/tokens.css?v=1796218327">
-<link rel="stylesheet" href="kit/proto.css?v=1796218327">
-<link rel="stylesheet" href="kit/components.css?v=1796218327">
-<link rel="stylesheet" href="css/start.css?v=1796218327">
-<link rel="stylesheet" href="css/calc.css?v=1796218327">
-<link rel="stylesheet" href="css/offer.css?v=1796218327">
-<link rel="stylesheet" href="css/last-step.css?v=1796218327">
-<link rel="stylesheet" href="css/issue.css?v=1796218327">
+<link rel="stylesheet" href="kit/tokens.css?v=1796218516">
+<link rel="stylesheet" href="kit/proto.css?v=1796218516">
+<link rel="stylesheet" href="kit/components.css?v=1796218516">
+<link rel="stylesheet" href="css/start.css?v=1796218516">
+<link rel="stylesheet" href="css/calc.css?v=1796218516">
+<link rel="stylesheet" href="css/offer.css?v=1796218516">
+<link rel="stylesheet" href="css/last-step.css?v=1796218516">
+<link rel="stylesheet" href="css/issue.css?v=1796218516">
 <style>html{--frame-r:24px} .is-hidden{display:none!important}</style>
 </head>
 <body>
@@ -187,7 +187,7 @@
     <div class="footer btn-combo is-white">
       <div class="btn-combo-buttons">
         <!-- строка «Вы оформляете микрозайм на сумму …» убрана (решение Ника 26.11.2026), в кадре Figma она есть -->
-        <div class="btn-group-v"><button class="btn btn-l btn-primary" id="get-money" data-go="offer">Получить деньги</button></div>
+        <div class="btn-group-v"><button class="btn btn-l btn-primary" id="get-money" data-act="get-money">Получить деньги</button></div>
         <p class="checkbox-confirm">Нажимая кнопку {buttonName} я даю согласие на <a>получение кредитного отчета из кредитного бюро</a></p>
       </div>
       <div class="home-indicator"></div>
@@ -515,7 +515,7 @@
   <div class="toast" id="toast-unavailable" role="status"><div class="toast-pill is-alert"><p class="body-large-l-regular nowrap">Действие недоступно</p></div></div>
 </div>
 
-<script src="kit/proto.js?v=1796218327"></script>
+<script src="kit/proto.js?v=1796218516"></script>
 <script>
 const P = Proto;
 const $ = s => document.querySelector(s);
@@ -538,7 +538,8 @@ const APPROVED = 10000000;
 // На максимальной сумме доступен один срок — максимальный, 36 месяцев (решение Ника 02.12.2026).
 const termsFor = a => a >= APPROVED ? TERMS.slice(0, 1) : TERMS.filter(t => a <= t.max);
 const payFor = (t, a) => Math.round(a * t.k / 1000) * 1000;
-// Срок не предвыбран: его выбирает клиент, «Получить деньги» неактивна до выбора (решение Ника 18.11.2026).
+// Срок не предвыбран (решение Ника 18.11.2026), но «Получить деньги» доступна сразу: если срок не выбран, по нажатию
+// отмечается максимальный, 36 месяцев, и флоу идёт дальше (решение Ника 02.12.2026).
 // Сумма предзаполнена одобренной — максимальной суммой оффера.
 // Видна только карточка максимального срока, остальные — под «Другие предложения» (решение Ника 02.12.2026, кадр 14795:41359).
 const S = { amount: APPROVED, term: null, more: false, loading: false, editing: false, checks: [false, false, false, false, false] };
@@ -567,7 +568,7 @@ function renderCalc() {
       </div>
     </div>`;
   });
-  $('#get-money').disabled = S.loading || !S.term;
+  $('#get-money').disabled = S.loading;
   renderFlow();
 }
 
@@ -596,7 +597,7 @@ input.addEventListener('input', () => {
   let v = P.num(input.value); if (v > APPROVED) v = APPROVED;
   S.amount = v; input.value = v ? P.fmt(v) : '';
   // Кнопку можно нажать, не дожидаясь пересчёта: срок, которого нет для новой суммы, сбрасываем сразу, иначе он уйдёт в оффер.
-  if (S.term && v && !termsFor(v).some(t => t.m === S.term)) { S.term = null; $('#get-money').disabled = true; }
+  if (S.term && v && !termsFor(v).some(t => t.m === S.term)) S.term = null;
   renderFlow();
   clearTimeout(input._d); input._d = setTimeout(applyAmount, 500);
 });
@@ -608,6 +609,12 @@ input.addEventListener('proto:done', () => {
 });
 $('#s-calc .input-text').addEventListener('click', () => input.focus());
 P.on('term', el => { S.term = Number(el.dataset.m); renderCalc(); });
+// срок не выбран — отмечаем максимальный и даём увидеть отметку, потом идём в оффер
+P.on('get-money', () => {
+  if (S.term) return P.go('offer');
+  S.term = TERMS[0].m; S.editing = false; input.blur(); renderCalc();
+  setTimeout(() => { if (P.current === 'calc') P.go('offer'); }, P.animOn() ? 350 : 0);
+});
 P.on('terms-more', () => {
   S.more = !S.more;
   // свернули, а выбран спрятанный срок — выбор сбрасываем, чтобы не уйти в оффер с невидимым сроком
