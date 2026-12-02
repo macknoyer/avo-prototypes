@@ -36,7 +36,9 @@ html.m-figma .device:has(:is(#s-cc-l3,#s-mz-l3,#s-cc-l2,#s-mz-l2).is-active){--f
   -webkit-mask:url(../assets/prod-processing-mask.svg) -14px 0/242px 144px no-repeat;mask:url(../assets/prod-processing-mask.svg) -14px 0/242px 144px no-repeat}
 #s-processing .wait-banner .abs>img{object-fit:cover}
 /* Card_23: картинка 242×144 */
-#s-calc-wait .wait-banner>img{width:242px;height:144px;object-fit:cover}
+/* Img_banner/242*144/Card_31 (14785:41263, 14785:40802): монета 144×144 по центру (left/right 20.25 %) */
+:is(#s-calc-wait,#s-mz-l3,#s-mz-l2) .coin-banner{position:relative;width:242px;height:144px;flex:none}
+:is(#s-calc-wait,#s-mz-l3,#s-mz-l2) .coin-banner>img{position:absolute;left:20.25%;top:0;width:59.5%;height:144px;object-fit:cover}
 /* Bullet-list-bg: активный шаг, фон calm100, Content py 1 */
 :is(#s-processing,#s-calc-wait) .bl{display:flex;flex-direction:column;gap:8px;width:100%}
 :is(#s-processing,#s-calc-wait) .bl-item{display:flex;gap:8px;align-items:flex-start;width:100%;padding:17px 16px;border-radius:18px;background:var(--bg-neutral-calm100)}
