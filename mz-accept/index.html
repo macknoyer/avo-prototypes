@@ -10,10 +10,11 @@
 <meta name="apple-mobile-web-app-title" content="Акцепт МЗ">
 <meta name="theme-color" content="#f1f2f5">
 <title>Акцепт микрозайма</title>
-<meta name="description" content="Новый флоу акцепта микрозайма: калькулятор, оффер, последний шаг, MyID, выдача. Прототип 1:1 по Figma «Section 1».">
-<link rel="stylesheet" href="kit/tokens.css?v=1795688873">
-<link rel="stylesheet" href="kit/proto.css?v=1795688873">
-<link rel="stylesheet" href="kit/components.css?v=1795688873">
+<meta name="description" content="Флоу микрозайма с витрины: «Узнайте свой лимит», расчёт, калькулятор, оффер, последний шаг, MyID, выдача. Прототип 1:1 по Figma «Section 1».">
+<link rel="stylesheet" href="kit/tokens.css?v=1796209429">
+<link rel="stylesheet" href="kit/proto.css?v=1796209429">
+<link rel="stylesheet" href="kit/components.css?v=1796209429">
+<link rel="stylesheet" href="css/start.css">
 <link rel="stylesheet" href="css/calc.css">
 <link rel="stylesheet" href="css/offer.css">
 <link rel="stylesheet" href="css/last-step.css">
@@ -22,6 +23,137 @@
 </head>
 <body>
 <div class="device">
+
+  <!-- ============ 14785:8761 · Витрина «Открыть новый продукт» ============ -->
+  <section class="screen" id="s-showcase" data-title="Открыть новый продукт" data-theme-color="#f1f2f5">
+    <header class="appbar">
+      <div class="statusbar"></div>
+      <div class="appbar-actions">
+        <div class="appbar-title title-small-semibold nowrap">Открыть новый продукт</div>
+        <button class="appbar-left" aria-label="Назад"><img class="ic24" src="assets/calc-chevron-left.svg" alt=""></button>
+      </div>
+    </header>
+    <div class="scroll">
+      <div class="shc-list">
+          <div class="shc-banner">
+            <div class="shc-content">
+              <div class="shc-text"><p class="shc-title">Микрозайм</p><p class="shc-desc">Без поручителей — отправьте заявку и получите деньги сразу</p></div>
+              <button class="shc-btn" data-go="mz-l2">Получить сейчас<img src="assets/sc-chevron-right.svg" alt=""></button>
+            </div>
+            <div class="shc-img"><i><img src="assets/sc-mz.png" alt=""></i></div>
+          </div>
+          <div class="shc-banner" style="--a:106.44deg">
+            <div class="shc-content">
+              <div class="shc-text"><p class="shc-title">Узнать свой лимит</p><p class="shc-desc">Получить решение онлайн за пару минут</p></div>
+              <button class="shc-btn" data-go="mz-l2">Узнать сейчас<img src="assets/sc-chevron-right.svg" alt=""></button>
+            </div>
+            <div class="shc-img"><i><img src="assets/sc-limit.png" alt=""></i></div>
+          </div>
+          <div class="shc-banner">
+            <div class="shc-content">
+              <div class="shc-text"><p class="shc-title">Кредитная карта</p><p class="shc-desc">Откройте бесплатно и получите лимит на любые расходы</p></div>
+              <button class="shc-btn">Получить лимит<img src="assets/sc-chevron-right.svg" alt=""></button>
+            </div>
+            <div class="shc-img"><i><img src="assets/sc-cc.png" alt=""></i></div>
+          </div>
+          <div class="shc-banner h124">
+            <div class="shc-content">
+              <div class="shc-text"><p class="shc-title">Дебетовая карта</p><p class="shc-desc">Пластиковая или виртуальная — выберите то, что удобно</p></div>
+              <button class="shc-btn">Заказать<img src="assets/sc-chevron-right.svg" alt=""></button>
+            </div>
+            <div class="shc-img"><i><img src="assets/sc-debit.png" alt=""></i></div>
+          </div>
+          <div class="shc-banner h124">
+            <div class="shc-content">
+              <div class="shc-text"><p class="shc-title">AVO вклад</p><p class="shc-desc">Зарабатывайте до 25% годовых. Снятие и пополнение — в любой момент</p></div>
+              <button class="shc-btn">Открыть<img src="assets/sc-chevron-right.svg" alt=""></button>
+            </div>
+            <div class="shc-img"><i class="deposit"><img src="assets/sc-deposit.png" alt=""></i></div>
+          </div>
+          <div class="shc-banner h124">
+            <div class="shc-content">
+              <div class="shc-text"><p class="shc-title">Виртуальная карта UZCARD</p><p class="shc-desc">Выберете одну из наших прекрасных карт и совершайте покупки</p></div>
+              <button class="shc-btn">Получить<img src="assets/sc-chevron-right.svg" alt=""></button>
+            </div>
+            <div class="shc-img"><i class="uzcard"><img src="assets/sc-uzcard.png" alt=""></i></div>
+          </div>
+      </div>
+    </div>
+    <div class="footer"><div class="home-indicator"></div></div>
+  </section>
+
+  <!-- ============ 14785:40802 · Микрозайм L2 «Узнайте свой лимит» ============ -->
+  <section class="screen" id="s-mz-l2" data-title="Узнайте свой лимит" data-theme-color="#ffffff">
+    <header class="appbar">
+      <div class="statusbar"></div>
+      <div class="appbar-actions">
+        <button class="appbar-left" data-back aria-label="Назад"><img class="ic24" src="assets/calc-chevron-left.svg" alt=""></button>
+      </div>
+    </header>
+    <div class="scroll">
+      <div class="l2">
+        <div class="coin-banner"><img src="assets/l2-coin.png" alt=""></div>
+        <div class="l2-info">
+          <p class="title-large-h4 l2-title">Узнайте свой лимит</p>
+          <div class="offer-grid">
+            <div class="offer-row">
+              <div class="offer-card is-accent"><p class="oc-title title-medium-semibold">100 млн</p><p class="oc-text body-small-l-regular">Максимальная сумма на&nbsp;любые цели</p></div>
+              <div class="offer-card"><p class="oc-title title-medium-semibold">До 36 месяцев</p><p class="oc-text body-small-l-regular">Выбирайте удобный <br>срок </p></div>
+            </div>
+            <div class="offer-row">
+              <div class="offer-card"><p class="oc-title title-medium-semibold">Без залога</p><p class="oc-text body-small-l-regular">Залог и поручители не&nbsp;нужны</p></div>
+              <div class="offer-card"><p class="oc-title title-medium-semibold">Мгновенно</p><p class="oc-text body-small-l-regular">Оформление полностью онлайн</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer btn-combo is-white">
+      <div class="btn-combo-buttons">
+        <div class="btn-group-v"><button class="btn btn-l btn-primary" data-go="calc-wait">Узнать лимит</button></div>
+        <p class="checkbox-confirm">Нажимая на кнопку {ButtonName} я даю согласие на <span class="c-primary">получение кредитного отчета из кредитного бюро</span></p>
+      </div>
+      <div class="home-indicator"></div>
+    </div>
+  </section>
+
+  <!-- ============ 14785:41263 · Рассчитываем ваши кредитные возможности (автопереход в калькулятор) ============ -->
+  <section class="screen" id="s-calc-wait" data-title="Рассчитываем ваши кредитные возможности" data-theme-color="#ffffff">
+    <header class="appbar">
+      <div class="statusbar"></div>
+      <div class="appbar-actions">
+        <button class="appbar-left" data-act="close-flow" aria-label="Закрыть"><img class="ic24" src="assets/cw-close-circle.svg" alt=""></button>
+      </div>
+    </header>
+    <div class="scroll">
+      <div class="wait">
+        <div class="wait-title">
+          <div class="coin-banner"><img src="assets/l2-coin.png" alt=""></div>
+          <div class="wait-content">
+            <p class="title-large-h4 wait-h">Рассчитываем ваши кредитные возможности</p>
+            <p class="body-large-l-regular wait-p">Не закрывайте приложение, пока идет расчет</p>
+          </div>
+        </div>
+        <div class="bl">
+          <div class="bl-item">
+            <div class="bl-icon"><div class="loader"><img class="spin" src="assets/cw-loading.svg" alt=""></div></div>
+            <p class="bl-text title-small-medium c-950">Готовим лучшее предложение</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer">
+      <div class="cw-info">
+        <div class="content-block">
+          <img class="ic24" src="assets/cw-info.svg" alt="">
+          <p class="cb-text body-medium-l">Добавьте доверительные контакты пока идет расчет</p>
+          <div class="divider"></div>
+          <button class="btn btn-l btn-primary">Добавить контакты</button>
+        </div>
+      </div>
+      <div class="home-indicator"></div>
+    </div>
+  </section>
 
   <section class="screen" id="s-calc" data-title="Ваше предложение">
     <header class="appbar">
@@ -381,7 +513,7 @@
   <div class="toast" id="toast-unavailable" role="status"><div class="toast-pill is-alert"><p class="body-large-l-regular nowrap">Действие недоступно</p></div></div>
 </div>
 
-<script src="kit/proto.js?v=1795688873"></script>
+<script src="kit/proto.js?v=1796209429"></script>
 <script>
 const P = Proto;
 const $ = s => document.querySelector(s);
@@ -495,18 +627,22 @@ document.addEventListener('proto:enter', e => {
   const id = e.target.id.replace(/^s-/, '');
   if (P.mode === 'figma') return;                       // сверка с Figma — без автопереходов
   if (AUTO[id]) autoT = setTimeout(() => { if (P.current === id) P.go(AUTO[id][0], 'fade'); }, AUTO[id][1]);
+  if (id === 'calc-wait') autoT = setTimeout(() => { if (P.current === 'calc-wait') P.replace('calc', 'fade'); }, 2500);
   if (id === 'account') setTimeout(() => { if (P.current === 'account') P.openSheet('congrats'); }, 450);
 });
 P.on('call', () => P.go('crediting'));
 P.on('close-crediting', () => P.go('account', 'fade'));
-P.on('close-flow', () => { S.checks = S.checks.map(() => false); renderChecks(); P.reset('calc'); });
+P.on('close-flow', () => { reset(); P.reset('showcase'); });
 
 /* ---------- состояния: карта экранов и сверка ---------- */
 const reset = o => { Object.assign(S, { amount: APPROVED, term: null, loading: false, editing: false, checks: [false, false, false, false, false] }, o || {}); lastValid = S.amount; renderCalc(); renderChecks(); };
-const at = (id, o, before) => () => { reset(o); P.reset('calc', null); if (before) before.forEach(b => P.go(b, null)); if (id !== 'calc') P.go(id, null); };
+const at = (id, o, before) => () => { reset(o); P.reset('showcase', null); P.go('mz-l2', null); P.go('calc', null); if (before) before.forEach(b => P.go(b, null)); if (id !== 'calc') P.go(id, null); };
 // Состояния после калькулятора открываются со стартовой суммой 10 000 000 и сроком 36 месяцев — как в кадре Figma.
 const PICK = { term: 36 };
 P.states([
+  { id: 'showcase', group: 'Витрина', title: 'Открыть новый продукт', figma: '14785:8761', node: '14785:8761', height: 941, apply: () => { reset(); P.reset('showcase', null); } },
+  { id: 'mz-l2', group: 'Витрина', title: 'Узнайте свой лимит', figma: 'Микрозайм L2', node: '14785:40802', height: 844, apply: () => { reset(); P.reset('showcase', null); P.go('mz-l2', null); } },
+  { id: 'calc-wait', group: 'Витрина', title: 'Рассчитываем ваши кредитные возможности', figma: '701 - 67', node: '14785:41263', height: 844, apply: () => { reset(); P.reset('showcase', null); P.go('mz-l2', null); P.go('calc-wait', null); } },
   { id: 'calc', group: 'Выбор суммы', title: 'Ваше предложение: 10 000 000, срок не выбран', figma: '14598:32260', height: 844, apply: at('calc') },
   { id: 'calc-term', group: 'Выбор суммы', title: 'Срок выбран (как в кадре Figma)', figma: '14598:32260', node: '14598:32260', height: 844, apply: at('calc', PICK) },
   { id: 'offer', group: 'Оффер', title: 'Принять условия кредита: сумма и срок из калькулятора', figma: '14598:34809', node: '14598:34809', height: 1572, apply: at('offer', PICK) },
@@ -521,7 +657,7 @@ P.states([
   { id: 'account', group: 'Выдача', title: 'Деньги на счёте: сумма из калькулятора', figma: '435403', node: '14598:32384', height: 844, apply: p => { at('account', PICK)(); p.openSheet('congrats'); } },
 ]);
 renderCalc(); renderChecks();
-P.start('calc');
+P.start('showcase');
 </script>
 </body>
 </html>

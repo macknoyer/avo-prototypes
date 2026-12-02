@@ -1,0 +1,68 @@
+/* Группа start: Витрина (14785:8761) → Микрозайм L2 (14785:40802) → «Рассчитываем…» (14785:41263).
+   Значения — из get_design_context секции 14604:37920. Файл лежит в css/, пути к ассетам — ../assets/. */
+
+html.m-figma .device:has(#s-mz-l2.is-active){--frame-r:32px}
+
+/* ---------- Витрина «Открыть новый продукт»: фон Background/Primary #f3f3f6, AppBar на calm100, статус-бар opacity 0 ---------- */
+#s-showcase{background:#f3f3f6}
+#s-showcase .appbar{background:var(--bg-neutral-calm100)}
+#s-showcase .statusbar{opacity:0}
+/* список с y=120 (AppBar 94 + 26), карточки через 16, низ кадра 941 — запас 19 */
+#s-showcase .shc-list{display:flex;flex-direction:column;gap:16px;padding:26px 16px 19px}
+/* buttonCombination-checkbox в кадре прилипает к низу и прозрачный: поверх контента только home indicator */
+#s-showcase>.footer{position:absolute;left:0;right:0;bottom:0;pointer-events:none}
+/* Banners: обводка 1 белая, тень 0 8 20 rgba(36,49,74,.04), градиент 0 / 50 / 100 % */
+/* обводка в Figma внутренняя и не добавляет высоты — рисуем её внутренней тенью */
+.shc-banner{--a:104.35deg;display:flex;align-items:flex-start;width:100%;border-radius:16px;overflow:hidden;
+  box-shadow:inset 0 0 0 1px #fff,0 8px 20px rgba(36,49,74,.04);background:linear-gradient(var(--a),#f0f4fc 0%,#f9fafd 50%,#fff 100%)}
+.shc-banner.h124{--a:103.9deg;height:124px}
+.shc-content{flex:1 0 0;min-width:1px;display:flex;flex-direction:column;gap:8px;padding:16px 8px 16px 16px}
+.shc-text{display:flex;flex-direction:column;gap:4px}
+.shc-title{font-size:16px;line-height:20px;font-weight:600;color:var(--text-neutral-bold950)}
+.shc-desc{font-size:12px;line-height:16px;color:var(--text-neutral-bold600)}
+.shc-btn{align-self:flex-start;display:flex;gap:6px;align-items:center;justify-content:center;min-width:40px;padding:4px 0;border-radius:6px;
+  font-size:12px;line-height:16px;font-weight:500;color:var(--text-neutral-bold950);white-space:nowrap}
+.shc-btn img{width:16px;height:16px;flex:none}
+/* картинка 80×80 прижата вниз вправо */
+.shc-img{align-self:stretch;display:flex;align-items:flex-end;justify-content:flex-end;flex:none}
+.shc-img>i{position:relative;display:block;width:80px;height:80px;overflow:hidden}
+.shc-img>i>img{position:absolute;left:0;top:0;width:80px;height:80px;object-fit:cover}
+.shc-img>i.deposit>img{left:10.48%;width:118.32%;height:134.82%}
+.shc-img>i.uzcard>img{left:-25%;top:-27.68%;width:168.75%;height:168.75%}
+
+/* ---------- Микрозайм L2 «Узнайте свой лимит»: картинка с y=99, без отступа до текста ---------- */
+#s-mz-l2{background:var(--surface-neutral-calm000)}
+#s-mz-l2 .l2{display:flex;flex-direction:column;align-items:center;padding-top:5px}
+/* Img_banner/242*144/Card_31: картинка 144×144 по центру (left/right 20.25 %) */
+.coin-banner{position:relative;width:242px;height:144px;flex:none}
+.coin-banner>img{position:absolute;left:20.25%;top:0;width:59.5%;height:144px;object-fit:cover}
+#s-mz-l2 .l2-info{display:flex;flex-direction:column;gap:16px;width:100%;padding:0 16px}
+#s-mz-l2 .l2-title{width:100%;text-align:center;color:var(--text-neutral-bold950)}
+#s-mz-l2 .offer-grid{display:flex;flex-direction:column;gap:12px;width:100%}
+#s-mz-l2 .offer-row{display:flex;gap:12px;width:100%}
+#s-mz-l2 .offer-card{flex:1 0 0;min-width:1px;display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;padding:20px 10px;border-radius:16px;background:var(--bg-neutral-calm100)}
+#s-mz-l2 .offer-card.is-accent{background:var(--bg-primary-calm100)}
+#s-mz-l2 .oc-title{white-space:nowrap;color:var(--text-neutral-bold950)}
+#s-mz-l2 .oc-text{width:100%;text-align:center;color:var(--text-neutral-bold600)}
+#s-mz-l2 .checkbox-confirm{color:var(--colortext-body)}
+
+/* ---------- «Рассчитываем ваши кредитные возможности»: статус-бар opacity 0, контент с y=94 ---------- */
+#s-calc-wait{background:var(--bg-neutral-calm000)}
+#s-calc-wait .statusbar{opacity:0}
+#s-calc-wait .wait{display:flex;flex-direction:column;gap:24px;padding:0 16px}
+#s-calc-wait .wait-title{display:flex;flex-direction:column;gap:24px;align-items:center;width:100%}
+#s-calc-wait .wait-content{display:flex;flex-direction:column;gap:24px;width:326px;text-align:center}
+#s-calc-wait .wait-h{color:#030303}
+#s-calc-wait .wait-p{color:var(--colortext-body)}
+#s-calc-wait .bl{display:flex;flex-direction:column;gap:8px;width:100%}
+#s-calc-wait .bl-item{display:flex;gap:8px;align-items:flex-start;width:100%;padding:17px 16px;border-radius:18px;background:var(--bg-neutral-calm100)}
+#s-calc-wait .bl-icon{align-self:stretch;display:flex;align-items:flex-start;padding-top:1px;flex:none}
+#s-calc-wait .bl-text{flex:1;min-width:1px;align-self:stretch;display:flex;align-items:center}
+#s-calc-wait .loader{width:20px;height:20px;border-radius:8px;display:flex;align-items:center;justify-content:center}
+#s-calc-wait .loader img{width:24px;height:24px;flex:none}
+#s-calc-wait .spin{animation:spin 1s linear infinite;transform-origin:44.196% 55.804%}
+/* buttonCombination-info: обводка 1 px в Figma внутри и не влияет на размер блока — padding 16/12 минус 1 px */
+#s-calc-wait .cw-info{width:100%;padding:0 16px}
+#s-calc-wait .content-block{display:flex;flex-direction:column;gap:16px;align-items:center;width:100%;padding:15px 11px;border-radius:8px;overflow:hidden;
+  background:var(--bg-neutral-calm050);border:1px solid var(--border-neutral-calm200)}
+#s-calc-wait .cb-text{width:100%;text-align:center;color:var(--text-neutral-bold600)}
