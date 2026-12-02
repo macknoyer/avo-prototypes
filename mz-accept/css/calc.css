@@ -8,3 +8,6 @@
     font-size:16px;line-height:24px;font-weight:500;color:var(--text-primary-bold600);white-space:nowrap}
   #s-calc .calc-more[hidden]{display:none}
   #s-calc .calc-more img{width:24px;height:24px;flex:none}
+  /* раскрыто: стрелка вверх, по повторному нажатию сроки сворачиваются */
+  #s-calc .calc-more img{transition:transform var(--t2) var(--ease)}
+  #s-calc .calc-more.is-open img{transform:rotate(180deg)}
