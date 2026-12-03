@@ -3,11 +3,12 @@
   #s-calc .terms{display:flex;flex-direction:column;gap:12px;width:100%}
   #s-calc .terms-list{display:flex;flex-direction:column;gap:16px;width:100%}
   #s-calc .group-label{width:100%;font-size:16px;line-height:22px;color:var(--text-neutral-bold600)}
-  /* Button primary 14795:41470: текстовая кнопка Button/Large, текст primary bold600, иконка 24 после текста */
-  #s-calc .calc-more{display:flex;gap:8px;align-items:center;justify-content:center;width:100%;height:48px;min-width:70px;padding:12px 0;border-radius:12px;
-    font-size:16px;line-height:24px;font-weight:500;color:var(--text-primary-bold600);white-space:nowrap}
+  /* Button Tertiary · Text-tertiaryColor · Size M (решение Ника 03.12.2026: шрифт меньше, чем L в кадре 14795:41470):
+     Button/Medium 14/20, высота 44, padding 12/0, gap 8, иконка 20 */
+  #s-calc .calc-more{display:flex;gap:8px;align-items:center;justify-content:center;width:100%;height:44px;min-width:60px;padding:12px 0;border-radius:12px;
+    font-size:14px;line-height:20px;font-weight:500;color:var(--text-primary-bold600);white-space:nowrap}
   #s-calc .calc-more[hidden]{display:none}
-  #s-calc .calc-more img{width:24px;height:24px;flex:none}
+  #s-calc .calc-more img{width:20px;height:20px;flex:none}
   /* раскрыто: стрелка вверх, по повторному нажатию сроки сворачиваются */
   #s-calc .calc-more img{transition:transform var(--t2) var(--ease)}
   #s-calc .calc-more.is-open img{transform:rotate(180deg)}
