@@ -63,3 +63,8 @@
   #sheet-service .sv-switch img{position:absolute;right:0;top:50%;transform:translateY(-50%);width:43px;height:26.137px}
   #sheet-service .sv-bullets{display:flex;flex-direction:column;gap:16px;width:326px}
   #sheet-service .sv-close{font-weight:600}
+
+/* тост «На данный момент нет альтернативных предложений» (решение Ника 03.12.2026): в одну строку не помещается (416 px) —
+   переносим на две строки, поля экрана 16 px, строки выровнены по ширине */
+#toast-unavailable .toast-pill{width:max-content;max-width:min(358px, calc(100vw - 32px));white-space:normal}   /* тост по ширине содержимого: % не работает */
+#toast-unavailable .toast-pill p{text-wrap:balance}

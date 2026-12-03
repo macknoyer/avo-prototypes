@@ -11,14 +11,14 @@
 <meta name="theme-color" content="#f1f2f5">
 <title>Акцепт микрозайма</title>
 <meta name="description" content="Флоу микрозайма с витрины: «Узнайте свой лимит», расчёт, калькулятор, оффер, последний шаг, MyID, выдача. Прототип 1:1 по Figma «Section 1».">
-<link rel="stylesheet" href="kit/tokens.css?v=1796299659">
-<link rel="stylesheet" href="kit/proto.css?v=1796299659">
-<link rel="stylesheet" href="kit/components.css?v=1796299659">
-<link rel="stylesheet" href="css/start.css?v=1796299659">
-<link rel="stylesheet" href="css/calc.css?v=1796299659">
-<link rel="stylesheet" href="css/offer.css?v=1796299659">
-<link rel="stylesheet" href="css/last-step.css?v=1796299659">
-<link rel="stylesheet" href="css/issue.css?v=1796299659">
+<link rel="stylesheet" href="kit/tokens.css?v=1796300378">
+<link rel="stylesheet" href="kit/proto.css?v=1796300378">
+<link rel="stylesheet" href="kit/components.css?v=1796300378">
+<link rel="stylesheet" href="css/start.css?v=1796300378">
+<link rel="stylesheet" href="css/calc.css?v=1796300378">
+<link rel="stylesheet" href="css/offer.css?v=1796300378">
+<link rel="stylesheet" href="css/last-step.css?v=1796300378">
+<link rel="stylesheet" href="css/issue.css?v=1796300378">
 <style>html{--frame-r:24px} .is-hidden{display:none!important}</style>
 </head>
 <body>
@@ -511,11 +511,12 @@
     </div>
   </div>
 
-  <!-- ============ 14603:37837 · тост «Действие недоступно» — сверху экрана, поверх шторки ============ -->
-  <div class="toast" id="toast-unavailable" role="status"><div class="toast-pill is-alert"><p class="body-large-l-regular nowrap">Действие недоступно</p></div></div>
+  <!-- ============ 14603:37837 · тост сверху экрана, поверх шторки. Вид — из кадра, текст — решение Ника 03.12.2026
+       (в кадре «Действие недоступно») ============ -->
+  <div class="toast" id="toast-unavailable" role="status"><div class="toast-pill is-alert"><p class="body-large-l-regular">На данный момент нет альтернативных предложений</p></div></div>
 </div>
 
-<script src="kit/proto.js?v=1796299659"></script>
+<script src="kit/proto.js?v=1796300378"></script>
 <script>
 const P = Proto;
 const $ = s => document.querySelector(s);
@@ -622,8 +623,9 @@ P.on('terms-more', () => {
   renderCalc();
 });
 
-/* ---------- 2. Оффер: бейдж «Деньги под защитой» открывает попап услуги; услуга не отключается — тост «Действие недоступно» ---------- */
-P.on('service-toggle', () => P.toast('unavailable'));
+/* ---------- 2. Оффер: бейдж «Деньги под защитой» открывает попап услуги; услуга не отключается —
+   тост «На данный момент нет альтернативных предложений» (решение Ника 03.12.2026). Текст длиннее, чем в кадре, — держим 3 с. ---------- */
+P.on('service-toggle', () => P.toast('unavailable', 3000));
 
 /* ---------- 3. Последний шаг (435401 → 435402) ---------- */
 function renderChecks() {
@@ -670,7 +672,7 @@ P.states([
   { id: 'calc-more', group: 'Выбор суммы', title: 'Сумма 1 000 000: другие предложения раскрыты', figma: '—', height: 844, apply: at('calc', { ...PICK, amount: 1000000, more: true }) },
   { id: 'offer', group: 'Оффер', title: 'Принять условия кредита: сумма и срок из калькулятора', figma: '14598:34809', node: '14598:34809', height: 1572, apply: at('offer', PICK) },
   { id: 'service', group: 'Оффер', title: 'Услуга «Деньги под защитой» (попап)', figma: '14605:38039', node: '14605:38039', height: 1572, selector: '#sheet-service .sheet > :first-child', apply: p => { at('offer', PICK)(); p.openSheet('service'); } },
-  { id: 'service-toast', group: 'Оффер', title: 'Действие недоступно (тост сверху)', figma: '14603:37837', node: '14603:37837', height: 1572, selector: '#toast-unavailable .toast-pill', apply: p => { at('offer', PICK)(); p.openSheet('service'); p.toast('unavailable', 2e9); } },
+  { id: 'service-toast', group: 'Оффер', title: 'Нет альтернативных предложений (тост сверху)', figma: '14603:37837', node: '14603:37837', height: 1572, selector: '#toast-unavailable .toast-pill', apply: p => { at('offer', PICK)(); p.openSheet('service'); p.toast('unavailable', 2e9); } },
   { id: 'last-step', group: 'Оффер', title: 'Последний шаг', figma: '435401', node: '14598:32273', height: 844, apply: at('last-step', PICK, ['offer']) },
   { id: 'last-step-ready', group: 'Оффер', title: 'Последний шаг — всё принято', figma: '435402', node: '14598:32317', height: 844, apply: at('last-step', { ...PICK, checks: [true, true, true, true, true] }, ['offer']) },
   { id: 'myid', group: 'Выдача', title: 'Пожалуйста, улыбнитесь', figma: 'MyID', node: '14598:32306', height: 844, apply: at('myid', PICK, ['offer', 'last-step']) },
