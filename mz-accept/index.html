@@ -11,15 +11,15 @@
 <meta name="theme-color" content="#f1f2f5">
 <title>Акцепт микрозайма</title>
 <meta name="description" content="Флоу микрозайма с витрины: «Узнайте свой лимит», расчёт, калькулятор, оффер, последний шаг, MyID, выдача. Прототип 1:1 по Figma «Section 1».">
-<link rel="stylesheet" href="kit/tokens.css?v=1796817603">
-<link rel="stylesheet" href="kit/proto.css?v=1796817603">
-<link rel="stylesheet" href="kit/components.css?v=1796817603">
-<link rel="stylesheet" href="css/start.css?v=1796817603">
-<link rel="stylesheet" href="css/calc.css?v=1796817603">
-<link rel="stylesheet" href="css/offer.css?v=1796817603">
-<link rel="stylesheet" href="css/fail.css?v=1796817603">
-<link rel="stylesheet" href="css/last-step.css?v=1796817603">
-<link rel="stylesheet" href="css/issue.css?v=1796817603">
+<link rel="stylesheet" href="kit/tokens.css?v=1796829682">
+<link rel="stylesheet" href="kit/proto.css?v=1796829682">
+<link rel="stylesheet" href="kit/components.css?v=1796829682">
+<link rel="stylesheet" href="css/start.css?v=1796829682">
+<link rel="stylesheet" href="css/calc.css?v=1796829682">
+<link rel="stylesheet" href="css/offer.css?v=1796829682">
+<link rel="stylesheet" href="css/fail.css?v=1796829682">
+<link rel="stylesheet" href="css/last-step.css?v=1796829682">
+<link rel="stylesheet" href="css/issue.css?v=1796829682">
 <style>html{--frame-r:24px} .is-hidden{display:none!important}</style>
 </head>
 <body>
@@ -572,7 +572,7 @@
 
 </div>
 
-<script src="kit/proto.js?v=1796817603"></script>
+<script src="kit/proto.js?v=1796829682"></script>
 <script>
 const P = Proto;
 const $ = s => document.querySelector(s);
@@ -722,6 +722,8 @@ let autoT;
 document.addEventListener('proto:enter', e => {
   clearTimeout(autoT);
   const id = e.target.id.replace(/^s-/, '');
+  // 09.12, Ник: на экран условий клиент всегда попадает с включённой услугой — даже если сам отключил её и вернулся
+  if (id === 'offer' && !S.service) { S.service = true; renderFlow(); }
   if (P.mode === 'figma') return;                       // сверка с Figma — без автопереходов
   if (AUTO[id]) autoT = setTimeout(() => { if (P.current === id) P.go(AUTO[id][0], 'fade'); }, AUTO[id][1]);
   if (id === 'calc-wait') autoT = setTimeout(() => { if (P.current === 'calc-wait') P.replace('calc', 'fade'); }, 2500);
@@ -736,6 +738,8 @@ const reset = o => { Object.assign(S, { amount: APPROVED, term: null, more: fals
 const at = (id, o, before) => () => { reset(o); P.reset('showcase', null); P.go('mz-l2', null); P.go('calc', null); if (before) before.forEach(b => P.go(b, null)); if (id !== 'calc') P.go(id, null); };
 // Состояния после калькулятора открываются со стартовой суммой 10 000 000 и сроком 36 месяцев — как в кадре Figma.
 const PICK = { term: 36 };
+// вход на оффер включает услугу, поэтому «отключена» ставим уже на экране — как будто клиент нажал переключатель
+const offOnOffer = () => { S.service = false; renderFlow(); };
 P.states([
   { id: 'showcase', group: 'Витрина', title: 'Открыть новый продукт', figma: '14785:8761', node: '14785:8761', height: 941, apply: () => { reset(); P.reset('showcase', null); } },
   { id: 'mz-l2', group: 'Витрина', title: 'Узнайте свой лимит', figma: 'Микрозайм L2', node: '14785:40802', height: 844, apply: () => { reset(); P.reset('showcase', null); P.go('mz-l2', null); } },
@@ -746,10 +750,10 @@ P.states([
   { id: 'calc-more', group: 'Выбор суммы', title: 'Сумма 1 000 000: другие предложения раскрыты', figma: '—', height: 844, apply: at('calc', { ...PICK, amount: 1000000, more: true }) },
   { id: 'offer', group: 'Оффер', title: 'Принять условия кредита: защита от штрафов включена', figma: '14800:6841', node: '14800:6841', height: 1572, apply: at('offer', PICK) },
   { id: 'service', group: 'Оффер', title: 'Услуга «Защита от штрафов» включена (попап)', figma: '14800:7363', node: '14800:7363', height: 1572, selector: '#sheet-service .sheet > :first-child', apply: p => { at('offer', PICK)(); p.openSheet('service'); } },
-  { id: 'service-off', group: 'Оффер', title: 'Услуга отключена (попап)', figma: '14848:49638', node: '14848:49638', height: 1572, selector: '#sheet-service .sheet > :first-child', apply: p => { at('offer', { ...PICK, service: false })(); p.openSheet('service'); } },
-  { id: 'offer-off', group: 'Оффер', title: 'Принять условия кредита: защита отключена', figma: '14848:51190', node: '14848:51190', height: 844, apply: at('offer', { ...PICK, service: false }) },
-  { id: 'fail-cc', group: 'Услуга отключена', title: 'Не удалось подтвердить условия — предложение кредитной карты', figma: '14848:50859', node: '14848:50859', height: 844, apply: at('fail-cc', { ...PICK, service: false }, ['offer']) },
-  { id: 'fail', group: 'Услуга отключена', title: 'Не удалось подтвердить условия — без предложения', figma: '14848:50848', node: '14848:50848', height: 844, apply: at('fail', { ...PICK, service: false }, ['offer']) },
+  { id: 'service-off', group: 'Оффер', title: 'Услуга отключена (попап)', figma: '14848:49638', node: '14848:49638', height: 1572, selector: '#sheet-service .sheet > :first-child', apply: p => { at('offer', PICK)(); offOnOffer(); p.openSheet('service'); } },
+  { id: 'offer-off', group: 'Оффер', title: 'Принять условия кредита: защита отключена', figma: '14848:51190', node: '14848:51190', height: 844, apply: () => { at('offer', PICK)(); offOnOffer(); } },
+  { id: 'fail-cc', group: 'Услуга отключена', title: 'Не удалось подтвердить условия — предложение кредитной карты', figma: '14848:50859', node: '14848:50859', height: 844, apply: () => { at('offer', PICK)(); offOnOffer(); P.go('fail-cc', null); } },
+  { id: 'fail', group: 'Услуга отключена', title: 'Не удалось подтвердить условия — без предложения', figma: '14848:50848', node: '14848:50848', height: 844, apply: () => { at('offer', PICK)(); offOnOffer(); P.go('fail', null); } },
   { id: 'last-step', group: 'Услуга включена', title: 'Последний шаг', figma: '435407', node: '14800:7247', height: 844, apply: at('last-step', PICK, ['offer']) },
   { id: 'last-step-ready', group: 'Услуга включена', title: 'Последний шаг — всё принято', figma: '435408', node: '14800:7289', height: 844, apply: at('last-step', { ...PICK, checks: [true, true, true, true, true] }, ['offer']) },
   { id: 'myid', group: 'Выдача', title: 'Пожалуйста, улыбнитесь', figma: 'MyID', node: '14800:7278', height: 844, apply: at('myid', PICK, ['offer', 'last-step']) },
