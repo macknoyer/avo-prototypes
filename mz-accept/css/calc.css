@@ -12,3 +12,6 @@
   /* раскрыто: стрелка вверх, по повторному нажатию сроки сворачиваются */
   #s-calc .calc-more img{transition:transform var(--t2) var(--ease)}
   #s-calc .calc-more.is-open img{transform:rotate(180deg)}
+
+/* Section 2 (14800:8732): подпись «Одобреная сумма» над полем в кадре не видна, место под неё остаётся */
+#s-calc .input-label{visibility:hidden}

@@ -8,6 +8,9 @@
   #s-last-step .ls-list{display:flex;flex-direction:column;padding:0 12px}
   #s-last-step .ls-item{display:flex;gap:10px;align-items:center;padding:12px 0}
   #s-last-step .ls-item.is-top{align-items:flex-start}
+  /* 14800:7253: «Принять все» на всю ширину (334), пункты под ним — колонка 314 справа, отступ 20 */
+  #s-last-step .ls-sub{display:flex;flex-direction:column;align-items:flex-end}
+  #s-last-step .ls-sub .ls-item{width:314px}
   /* withLabel_01: чекбокс 24 + текст 16/22 */
   #s-last-step .ls-label{flex:1;min-width:1px;display:flex;gap:8px;align-items:flex-start}
   #s-last-step .ls-label .cb{width:24px;height:24px;flex:none}

@@ -1,0 +1,31 @@
+/* «Не удалось подтвердить условия»: 14848:50848 (без предложения) и 14848:50859 (с кредитной картой).
+   Значения — из get_design_context. Файл лежит в css/, пути к ассетам — ../assets/. */
+
+#s-fail,#s-fail-cc{background:var(--bg-neutral-calm000)}
+/* AppBar — только статус-бар 54 */
+html.m-figma .device:has(#s-fail.is-active),html.m-figma .device:has(#s-fail-cc.is-active){--frame-r:24px}
+
+/* Frame 631785144: колонка 358, gap 24. Без карты — top 240, с картой — top 70 */
+#s-fail .fl-body,#s-fail-cc .fl-body{display:flex;flex-direction:column;gap:24px;align-items:center;padding:186px 16px 0}
+#s-fail-cc .fl-body{padding-top:16px}
+#s-fail-cc .fl-content{display:flex;flex-direction:column;gap:24px;width:100%}
+
+/* Img_banner/242*144/Card_20: картинка 1:1, top/bottom −1,39 % → 148×148 по центру */
+#s-fail .fl-banner,#s-fail-cc .fl-banner{position:relative;width:242px;height:144px;flex:none;border-radius:12px;overflow:hidden}
+#s-fail .fl-banner img,#s-fail-cc .fl-banner img{position:absolute;left:50%;top:-2px;width:148px;height:148px;transform:translateX(-50%);object-fit:cover}
+
+/* Title/Large/H4 22/28, Title-Active/Lightmode #030303 — токена нет (как на экранах выдачи) */
+#s-fail .fl-title,#s-fail-cc .fl-title{width:100%;text-align:center;color:#030303}
+
+/* Credit card - promo: 358×302; List_widget top 71 (pt 51 под баннером), баннер 358×112 поверх */
+#s-fail-cc .cc-promo{position:relative;width:100%;height:302px;flex:none}
+#s-fail-cc .cc-list{position:absolute;left:0;top:71px;width:100%;display:flex;flex-direction:column;gap:16px;padding:51px 16px 16px;border-radius:16px;background:var(--bg-neutral-calm100)}
+#s-fail-cc .cc-item{display:flex;gap:12px;align-items:center;padding:2px 0}
+/* Icon_square_white: calm050, p 8, радиус 10 */
+#s-fail-cc .cc-ic{display:flex;padding:8px;border-radius:10px;background:var(--bg-neutral-calm050);flex:none}
+#s-fail-cc .cc-text{flex:1;min-width:1px;padding:1px 0;font-size:14px;line-height:18px;font-weight:500;color:var(--text-neutral-bold950)}
+/* Banners (bold700, узор 8 %, карта 112) — экспорт узла 14848:50869, текст внутри картинки */
+#s-fail-cc .cc-banner{position:absolute;left:0;top:0;width:358px;height:112px;border-radius:16px}
+
+/* Button secondary: без фона, py 16, Medium 16/24, static bold950 */
+#s-fail-cc .fl-retry{background:none;color:var(--text-neutral-static-bold950)}

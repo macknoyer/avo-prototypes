@@ -11,14 +11,15 @@
 <meta name="theme-color" content="#f1f2f5">
 <title>Акцепт микрозайма</title>
 <meta name="description" content="Флоу микрозайма с витрины: «Узнайте свой лимит», расчёт, калькулятор, оффер, последний шаг, MyID, выдача. Прототип 1:1 по Figma «Section 1».">
-<link rel="stylesheet" href="kit/tokens.css?v=1796300378">
-<link rel="stylesheet" href="kit/proto.css?v=1796300378">
-<link rel="stylesheet" href="kit/components.css?v=1796300378">
-<link rel="stylesheet" href="css/start.css?v=1796300378">
-<link rel="stylesheet" href="css/calc.css?v=1796300378">
-<link rel="stylesheet" href="css/offer.css?v=1796300378">
-<link rel="stylesheet" href="css/last-step.css?v=1796300378">
-<link rel="stylesheet" href="css/issue.css?v=1796300378">
+<link rel="stylesheet" href="kit/tokens.css?v=1796817603">
+<link rel="stylesheet" href="kit/proto.css?v=1796817603">
+<link rel="stylesheet" href="kit/components.css?v=1796817603">
+<link rel="stylesheet" href="css/start.css?v=1796817603">
+<link rel="stylesheet" href="css/calc.css?v=1796817603">
+<link rel="stylesheet" href="css/offer.css?v=1796817603">
+<link rel="stylesheet" href="css/fail.css?v=1796817603">
+<link rel="stylesheet" href="css/last-step.css?v=1796817603">
+<link rel="stylesheet" href="css/issue.css?v=1796817603">
 <style>html{--frame-r:24px} .is-hidden{display:none!important}</style>
 </head>
 <body>
@@ -167,7 +168,7 @@
       <div class="calc-body">
         <div class="status-colored sc-positive">
           <img class="ic24" src="assets/calc-money.svg" alt="">
-          <div class="sc-content"><p class="sc-title" id="approved-title">10 000 000 UZS уже одобрены!</p><p class="sc-sub">Выбери сумму займа и подберите удобный ежемесячный платеж</p></div>
+          <div class="sc-content"><p class="sc-title" id="approved-title">10 000 000 UZS уже одобрены!</p><p class="sc-sub">От 5млн до 10млн акция</p></div>
         </div>
         <div class="input">
           <label class="input-label" for="amount">Одобреная сумма</label>
@@ -206,13 +207,12 @@
     </header>
     <div class="scroll">
       <div class="of-body">
-        <!-- KL_offer 14724:5505: баннер, «Сумма к получению», сумма, бейдж услуги (tags) — тап открывает попап услуги -->
+        <!-- KL_offer 14800:6843: баннер, «Сумма к получению», сумма. Бейджа услуги нет (Section 2 «Последняя версия», 09.12) -->
         <div class="of-hero">
           <div class="of-banner"><img src="assets/offer-banner.png" alt=""></div>
           <div class="of-limit">
             <p class="body-small-l-regular c-600 nowrap">Сумма к получению</p>
             <div class="of-sum"><p class="title-large-h1 c-950 nowrap" id="of-amount">10 000 000</p><div class="of-cur"><p class="title-large-h3 c-950 nowrap">UZS</p></div></div>
-            <button class="of-tag tag tag-m tag-positive pressable" type="button" data-sheet="service"><img class="ic16" src="assets/offer-safe.svg" alt="">Деньги под защитой<img class="ic16" src="assets/offer-tag-chevron.svg" alt=""></button>
           </div>
         </div>
         <!-- offerCard × 2 -->
@@ -220,14 +220,15 @@
           <div class="of-card"><p class="title-medium-semibold c-950 nowrap"><span id="of-card-pay">336 000</span> UZS</p><p class="of-card-sub body-small-l-regular c-600">Ежемесячный <br>платеж</p></div>
           <div class="of-card"><p class="title-medium-semibold c-950 nowrap" id="of-term">36 месяцев</p><p class="of-card-sub body-small-l-regular c-600">срок использования <br>займа</p></div>
         </div>
-        <!-- Offer conditions: основные условия -->
+        <!-- Offer conditions 14800:6860 / 14848:51208: «Ежемесячный платеж» убран, добавлена «Защита от штрафов ✎» —
+             тап по строке открывает попап услуги; значение «Включено» / «Отключено» -->
         <div class="of-block">
           <div class="title-action"><p class="ta-title c-950">Основные условия</p></div>
           <div class="dl of-dl">
             <div class="dl-item"><div class="dl-title is-center"><p>Льготный период до</p><img class="ic16" src="assets/offer-info.svg" alt=""></div><div class="dl-value"><p> 21.02.2026</p></div></div>
-            <div class="dl-item"><div class="dl-title"><p>Ежемесячный платеж</p></div><div class="dl-value"><p id="of-pay">336 000</p><p>UZS</p></div></div>
             <div class="dl-item"><div class="dl-title"><p>Дата платежа</p></div><div class="dl-value"><p>21.02.2026</p></div></div>
             <div class="dl-item"><div class="dl-title"><p>Процентная ставка</p></div><div class="dl-value"><p>34,9 %</p></div></div>
+            <div class="dl-item of-service-row" data-sheet="service" role="button"><div class="dl-title is-center"><p>Защита от штрафов</p><img class="ic16" src="assets/offer-edit.svg" alt=""></div><div class="dl-value"><p id="of-service-state">Включено</p></div></div>
           </div>
         </div>
         <!-- Offer conditions: договор и график платежей (превью документа) -->
@@ -255,14 +256,64 @@
     <!-- buttonCombination-checkbox -->
     <div class="footer btn-combo is-white">
       <div class="btn-combo-buttons">
-        <div class="btn-group-v"><button class="btn btn-l btn-primary" data-go="last-step">Принять условия</button></div>
+        <div class="btn-group-v"><button class="btn btn-l btn-primary" data-act="accept-offer">Принять условия</button></div>
         <p class="checkbox-confirm">Нажимая кнопку Принять условия я даю согласие, что <span class="of-c700">ознакомился</span><span class="c-primary"> </span><span class="of-cs700">с </span>Индивидуальными условиями Микрозайма<span class="of-cs700">, </span><span class="c-primary">Общими условиями Микрозайма, Тарифами Банка</span></p>
       </div>
       <div class="home-indicator"></div>
     </div>
   </section>
 
-  <!-- ============ 14598:32273 (не отмечено) / 14598:32317 (всё отмечено) · Последний шаг ============ -->
+  <!-- ============ 14848:50859 · Не удалось подтвердить условия — с предложением кредитной карты.
+       Сюда ведёт «Принять условия», если услуга отключена (стрелка «Если отключил услугу») ============ -->
+  <section class="screen" id="s-fail-cc" data-title="Не удалось подтвердить условия" data-theme-color="#ffffff">
+    <header class="appbar"><div class="statusbar"></div></header>
+    <div class="scroll">
+      <div class="fl-body is-cc">
+        <div class="fl-banner"><img src="assets/fail-heart.png" alt=""></div>
+        <div class="fl-content">
+          <p class="title-large-h4 fl-title">Не удалось подтвердить условия</p>
+          <!-- Credit card - promo: List_widget под баннером, баннер (Banners) поверх — экспорт узла 14848:50869 -->
+          <div class="cc-promo">
+            <div class="cc-list">
+              <div class="cc-item"><span class="cc-ic"><img class="ic24" src="assets/cc-discount.svg" alt=""></span><p class="cc-text">0% по льготным операциям</p></div>
+              <div class="cc-item"><span class="cc-ic"><img class="ic24" src="assets/cc-calendar.svg" alt=""></span><p class="cc-text">до 45 дней беспроцентного периода</p></div>
+              <div class="cc-item"><span class="cc-ic"><img class="ic24" src="assets/cc-card.svg" alt=""></span><p class="cc-text">100% кешбэк на первую покупку с кредитного лимита</p></div>
+            </div>
+            <img class="cc-banner" src="assets/cc-banner.png" width="358" height="112" alt="Кредитная карта с лимитом 2 000 000 UZS">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer btn-combo is-white">
+      <div class="btn-combo-buttons">
+        <div class="btn-group-v">
+          <!-- флоу кредитной карты в этом прототипе нет — кнопка без перехода -->
+          <button class="btn btn-l btn-primary">Продолжить с кредитной картой</button>
+          <button class="btn btn-l fl-retry" data-back>Попробовать еще раз</button>
+        </div>
+      </div>
+      <div class="home-indicator"></div>
+    </div>
+  </section>
+
+  <!-- ============ 14848:50848 · Не удалось подтвердить условия — без предложения карты (на канвасе без стрелки, только в карте) ============ -->
+  <section class="screen" id="s-fail" data-title="Не удалось подтвердить условия" data-theme-color="#ffffff">
+    <header class="appbar"><div class="statusbar"></div></header>
+    <div class="scroll">
+      <div class="fl-body">
+        <div class="fl-banner"><img src="assets/fail-heart.png" alt=""></div>
+        <p class="title-large-h4 fl-title">Не удалось подтвердить условия</p>
+      </div>
+    </div>
+    <div class="footer btn-combo is-white">
+      <div class="btn-combo-buttons">
+        <div class="btn-group-v"><button class="btn btn-l btn-primary" data-back>Попробовать еще раз</button></div>
+      </div>
+      <div class="home-indicator"></div>
+    </div>
+  </section>
+
+  <!-- ============ 14800:7247 (не отмечено) / 14800:7289 (всё отмечено) · Последний шаг ============ -->
   <section class="screen" id="s-last-step" data-title="Последний шаг">
     <header class="appbar">
       <div class="statusbar"></div>
@@ -277,6 +328,12 @@
           <p class="body-large-l-regular c-600">Ознакомьтесь с условиями и рисками перед финальным принятием предложения</p>
         </div>
         <div class="ls-list">
+          <!-- itemList «Принять все»: отмечает и снимает все пункты; пункты ниже — с отступом 20 (колонка 314) -->
+          <div class="ls-item ls-all">
+            <button class="ls-label" type="button" data-act="check-all"><img class="cb" src="assets/ls-checkbox-off.svg" alt=""><span class="ls-text">Принять все</span></button>
+            <span class="ls-info"><img class="ic20" src="assets/ls-info.svg" alt=""></span>
+          </div>
+          <div class="ls-sub">
           <div class="ls-item">
             <button class="ls-label" type="button" data-act="check" data-i="0"><img class="cb" src="assets/ls-checkbox-off.svg" alt=""><span class="ls-text">Кредит – это расходы</span></button>
             <span class="ls-info"><img class="ic20" src="assets/ls-info.svg" alt=""></span>
@@ -296,6 +353,7 @@
           <div class="ls-item">
             <button class="ls-label" type="button" data-act="check" data-i="4"><img class="cb" src="assets/ls-checkbox-off.svg" alt=""><span class="ls-text">Я самостоятельно подаю заявку </span></button>
             <span class="ls-info"><img class="ic20" src="assets/ls-info.svg" alt=""></span>
+          </div>
           </div>
         </div>
       </div>
@@ -454,7 +512,9 @@
     <div class="footer"><div class="home-indicator"></div></div>
   </section>
 
-  <!-- ============ 14605:38039 · modalNotification · Услуга «Деньги под защитой» (обновлён 26.11) ============ -->
+  <!-- ============ 14800:7363 (включена) / 14848:49638 (отключена) · modalNotification · услуга.
+       Переключатель включает и отключает услугу. Название в кадрах разное: включена — «Защита от штрафов»,
+       отключена — «Деньги под защитой» (так в Figma) ============ -->
   <div class="sheet-layer" id="sheet-service">
     <div class="sheet-scrim"></div>
     <div class="sheet">
@@ -464,15 +524,14 @@
           <div class="sv-content">
             <div class="sv-card">
               <div class="sv-text">
-                <p class="title-small-semibold c-950 sv-title">Услуга<span class="sv-sp"> </span><span class="sv-q">«</span>Деньги под защитой<span class="sv-q">»</span></p>
-                <p class="body-small-l-regular c-600 sv-sub">Сумма к получению с учетом услуги <br><span class="js-service-sum">11 000 000</span> UZS</p>
+                <p class="title-small-semibold c-950 sv-title">Услуга<span class="sv-sp"> </span><span class="sv-q">«</span><span id="sv-name">Защита от штрафов</span><span class="sv-q">»</span></p>
+                <p class="body-small-l-regular c-600 sv-sub" id="sv-sub">Сумма займа с учетом услуги <br><span class="js-service-sum">11 000 000</span> UZS</p>
               </div>
-              <!-- Switcher: в Figma только isOn=true; услугу выключить нельзя — тост сверху -->
-              <button class="sv-switch" type="button" data-act="service-toggle" aria-pressed="true" aria-label="Услуга «Деньги под защитой»"><img src="assets/offer-switch-on.svg" width="43" height="26.137" alt=""></button>
+              <button class="sv-switch" type="button" data-act="service-toggle" aria-pressed="true" aria-label="Услуга «Защита от штрафов»"><img id="sv-switch-img" src="assets/offer-switch-on.svg" width="43" height="26.137" alt=""></button>
             </div>
             <div class="sv-bullets">
-              <div class="bullet-item"><img class="ic24" src="assets/offer-check.svg" alt=""><p class="bi-text">Мгновенное зачисление средств</p></div>
-              <div class="bullet-item"><img class="ic24" src="assets/offer-check.svg" alt=""><p class="bi-text">60 дней без штрафов</p></div>
+              <div class="bullet-item"><img class="ic24 sv-check" src="assets/offer-check-on.svg" alt=""><p class="bi-text">Мгновенное зачисление средств</p></div>
+              <div class="bullet-item"><img class="ic24 sv-check" src="assets/offer-check-on.svg" alt=""><p class="bi-text">60 дней без штрафов</p></div>
             </div>
           </div>
         </div>
@@ -511,12 +570,9 @@
     </div>
   </div>
 
-  <!-- ============ 14603:37837 · тост сверху экрана, поверх шторки. Вид — из кадра, текст — решение Ника 03.12.2026
-       (в кадре «Действие недоступно») ============ -->
-  <div class="toast" id="toast-unavailable" role="status"><div class="toast-pill is-alert"><p class="body-large-l-regular">На данный момент нет альтернативных предложений</p></div></div>
 </div>
 
-<script src="kit/proto.js?v=1796300378"></script>
+<script src="kit/proto.js?v=1796817603"></script>
 <script>
 const P = Proto;
 const $ = s => document.querySelector(s);
@@ -543,7 +599,7 @@ const payFor = (t, a) => Math.round(a * t.k / 1000) * 1000;
 // отмечается максимальный, 36 месяцев, и флоу идёт дальше (решение Ника 02.12.2026).
 // Сумма предзаполнена одобренной — максимальной суммой оффера.
 // Видна только карточка максимального срока, остальные — под «Другие предложения» (решение Ника 02.12.2026, кадр 14795:41359).
-const S = { amount: APPROVED, term: null, more: false, loading: false, editing: false, checks: [false, false, false, false, false] };
+const S = { amount: APPROVED, term: null, more: false, service: true, loading: false, editing: false, checks: [false, false, false, false, false] };
 let lastValid = S.amount;
 const input = $('#amount');
 
@@ -574,18 +630,30 @@ function renderCalc() {
 }
 
 /* Сумма и срок, выбранные на калькуляторе, идут дальше по флоу (решение Ника 23.11.2026): оффер, попап услуги, счёт.
-   В кадрах Figma там свои демо-цифры (платёж 4 583 000 в условиях, 7 700 000 в попапе, 50 000 000 на счёте) — прототип их не берёт.
-   Платёж — тот же, что клиент видел на карточке срока (карточка оффера и «Основные условия»).
-   Сумма с услугой = сумма +10 %: так в макете дважды — попап 7 000 000 → 7 700 000, калькулятор 10 000 000 → 11 000 000. */
-const SERVICE_K = 1.1;
+   В кадрах Figma там свои демо-цифры (7 700 000 в попапе, 50 000 000 на счёте) — прототип их не берёт.
+   Платёж с услугой — тот же, что клиент видел на карточке срока.
+   Сумма займа с услугой = сумма +10 %: так в макете дважды — попап 7 000 000 → 7 700 000, калькулятор 10 000 000 → 11 000 000.
+   Без услуги платёж ниже в пропорции двух офферов Section 2 (14800:6841 и 14848:51190, одна сумма и срок): 297 000 / 336 000. */
+const SERVICE_K = 1.1, NO_SERVICE_PAY_K = 297000 / 336000;
 function withService(a) { return Math.round(a * SERVICE_K); }
+function payNow(t, a) { const p = payFor(t, a); return S.service ? p : Math.round(p * NO_SERVICE_PAY_K / 1000) * 1000; }
+function renderService() {
+  const on = S.service, a = S.amount || lastValid;
+  $('#sv-name').textContent = on ? 'Защита от штрафов' : 'Деньги под защитой';
+  $('#sv-sub').innerHTML = on ? `Сумма займа с учетом услуги <br><span class="js-service-sum">${P.fmt(withService(a))}</span> UZS`
+                              : `Сумма займа ${P.fmt(a)} UZS`;
+  $('#sv-switch-img').src = 'assets/offer-switch-' + (on ? 'on' : 'off') + '.svg';
+  const sw = $('.sv-switch'); sw.setAttribute('aria-pressed', String(on)); sw.setAttribute('aria-label', 'Услуга «' + $('#sv-name').textContent + '»');
+  $$('.sv-check').forEach(el => { el.src = 'assets/offer-check' + (on ? '-on' : '') + '.svg'; });
+  $('#sheet-service').classList.toggle('is-off', !on);
+}
 function renderFlow() {
   const a = S.amount || lastValid, t = TERMS.find(x => x.m === S.term);
   $('#of-amount').textContent = P.fmt(a);
   $('#of-term').textContent = t ? t.label : '';
-  $('#of-card-pay').textContent = t ? P.fmt(payFor(t, a)) : '';
-  $('#of-pay').textContent = t ? P.fmt(payFor(t, a)) : '';
-  $$('.js-service-sum').forEach(el => { el.textContent = P.fmt(withService(a)); });
+  $('#of-card-pay').textContent = t ? P.fmt(payNow(t, a)) : '';
+  $('#of-service-state').textContent = S.service ? 'Включено' : 'Отключено';
+  renderService();
   $('#acc-amount').textContent = P.fmt(a);
 }
 function loadPayments(ms = 900) {
@@ -623,9 +691,11 @@ P.on('terms-more', () => {
   renderCalc();
 });
 
-/* ---------- 2. Оффер: бейдж «Деньги под защитой» открывает попап услуги; услуга не отключается —
-   тост «На данный момент нет альтернативных предложений» (решение Ника 03.12.2026). Текст длиннее, чем в кадре, — держим 3 с. ---------- */
-P.on('service-toggle', () => P.toast('unavailable', 3000));
+/* ---------- 2. Оффер: строка «Защита от штрафов ✎» открывает попап; переключатель включает и отключает услугу
+   (Section 2, 09.12 — тост «нет альтернативных предложений» от 03.12 больше не нужен).
+   «Принять условия»: услуга включена — «Последний шаг», отключена — «Не удалось подтвердить условия» с картой. ---------- */
+P.on('service-toggle', () => { S.service = !S.service; renderFlow(); });
+P.on('accept-offer', () => P.go(S.service ? 'last-step' : 'fail-cc'));
 
 /* ---------- 3. Последний шаг (435401 → 435402) ---------- */
 function renderChecks() {
@@ -635,9 +705,12 @@ function renderChecks() {
     if (!img.src.endsWith(src)) { img.src = src; img.classList.remove('p-pop'); void img.offsetWidth; if (P.animOn()) img.classList.add('p-pop'); }
   });
   const all = S.checks.every(Boolean), b = $('#accept-btn');
+  const ma = $('#s-last-step [data-act="check-all"] img.cb'), msrc = 'assets/ls-checkbox-' + (all ? 'on' : 'off') + '.svg';
+  if (ma && !ma.src.endsWith(msrc)) { ma.src = msrc; ma.classList.remove('p-pop'); void ma.offsetWidth; if (P.animOn()) ma.classList.add('p-pop'); }
   if (b) { b.classList.toggle('is-ready', all); b.textContent = all ? 'Продолжить' : 'Принять все условия'; }
 }
 P.on('check', el => { const i = Number(el.dataset.i); S.checks[i] = !S.checks[i]; renderChecks(); });
+P.on('check-all', () => { const all = S.checks.every(Boolean); S.checks = S.checks.map(() => !all); renderChecks(); });
 P.on('accept', () => {
   if (!S.checks.every(Boolean)) { S.checks = S.checks.map(() => true); renderChecks(); return; }   // «Принять все условия»
   P.go('myid');                                                                                   // «Продолжить»
@@ -659,7 +732,7 @@ P.on('close-crediting', () => P.go('account', 'fade'));
 P.on('close-flow', () => { reset(); P.reset('showcase'); });
 
 /* ---------- состояния: карта экранов и сверка ---------- */
-const reset = o => { Object.assign(S, { amount: APPROVED, term: null, more: false, loading: false, editing: false, checks: [false, false, false, false, false] }, o || {}); lastValid = S.amount; renderCalc(); renderChecks(); };
+const reset = o => { Object.assign(S, { amount: APPROVED, term: null, more: false, service: true, loading: false, editing: false, checks: [false, false, false, false, false] }, o || {}); lastValid = S.amount; renderCalc(); renderChecks(); };
 const at = (id, o, before) => () => { reset(o); P.reset('showcase', null); P.go('mz-l2', null); P.go('calc', null); if (before) before.forEach(b => P.go(b, null)); if (id !== 'calc') P.go(id, null); };
 // Состояния после калькулятора открываются со стартовой суммой 10 000 000 и сроком 36 месяцев — как в кадре Figma.
 const PICK = { term: 36 };
@@ -668,18 +741,22 @@ P.states([
   { id: 'mz-l2', group: 'Витрина', title: 'Узнайте свой лимит', figma: 'Микрозайм L2', node: '14785:40802', height: 844, apply: () => { reset(); P.reset('showcase', null); P.go('mz-l2', null); } },
   { id: 'calc-wait', group: 'Витрина', title: 'Рассчитываем ваши кредитные возможности', figma: '701 - 67', node: '14785:41263', height: 844, apply: () => { reset(); P.reset('showcase', null); P.go('mz-l2', null); P.go('calc-wait', null); } },
   { id: 'calc', group: 'Выбор суммы', title: 'Ваше предложение: 10 000 000 — один срок, 36 месяцев, не выбран', figma: '—', height: 844, apply: at('calc') },
+  { id: 'calc-7m', group: 'Выбор суммы', title: 'Сумма 7 000 000: сроки свёрнуты', figma: '14800:8731', node: '14800:8731', height: 844, apply: at('calc', { amount: 7000000 }) },
   { id: 'calc-term', group: 'Выбор суммы', title: 'Сумма 1 000 000: 36 месяцев выбраны, остальные сроки свёрнуты', figma: '14795:41359', node: '14795:41359', height: 844, apply: at('calc', { ...PICK, amount: 1000000 }) },
   { id: 'calc-more', group: 'Выбор суммы', title: 'Сумма 1 000 000: другие предложения раскрыты', figma: '—', height: 844, apply: at('calc', { ...PICK, amount: 1000000, more: true }) },
-  { id: 'offer', group: 'Оффер', title: 'Принять условия кредита: сумма и срок из калькулятора', figma: '14598:34809', node: '14598:34809', height: 1572, apply: at('offer', PICK) },
-  { id: 'service', group: 'Оффер', title: 'Услуга «Деньги под защитой» (попап)', figma: '14605:38039', node: '14605:38039', height: 1572, selector: '#sheet-service .sheet > :first-child', apply: p => { at('offer', PICK)(); p.openSheet('service'); } },
-  { id: 'service-toast', group: 'Оффер', title: 'Нет альтернативных предложений (тост сверху)', figma: '14603:37837', node: '14603:37837', height: 1572, selector: '#toast-unavailable .toast-pill', apply: p => { at('offer', PICK)(); p.openSheet('service'); p.toast('unavailable', 2e9); } },
-  { id: 'last-step', group: 'Оффер', title: 'Последний шаг', figma: '435401', node: '14598:32273', height: 844, apply: at('last-step', PICK, ['offer']) },
-  { id: 'last-step-ready', group: 'Оффер', title: 'Последний шаг — всё принято', figma: '435402', node: '14598:32317', height: 844, apply: at('last-step', { ...PICK, checks: [true, true, true, true, true] }, ['offer']) },
-  { id: 'myid', group: 'Выдача', title: 'Пожалуйста, улыбнитесь', figma: 'MyID', node: '14598:32306', height: 844, apply: at('myid', PICK, ['offer', 'last-step']) },
-  { id: 'processing', group: 'Выдача', title: 'Обрабатываем ваши данные', figma: '14598:32350', node: '14598:32350', height: 844, apply: at('processing', PICK) },
-  { id: 'activate', group: 'Выдача', title: 'Активируйте кредит', figma: '14598:32359', node: '14598:32359', height: 844, apply: at('activate', PICK) },
-  { id: 'crediting', group: 'Выдача', title: 'Зачисляем кредит на счет', figma: '14598:32373', node: '14598:32373', height: 844, apply: at('crediting', PICK) },
-  { id: 'account', group: 'Выдача', title: 'Деньги на счёте: сумма из калькулятора', figma: '435403', node: '14598:32384', height: 844, apply: p => { at('account', PICK)(); p.openSheet('congrats'); } },
+  { id: 'offer', group: 'Оффер', title: 'Принять условия кредита: защита от штрафов включена', figma: '14800:6841', node: '14800:6841', height: 1572, apply: at('offer', PICK) },
+  { id: 'service', group: 'Оффер', title: 'Услуга «Защита от штрафов» включена (попап)', figma: '14800:7363', node: '14800:7363', height: 1572, selector: '#sheet-service .sheet > :first-child', apply: p => { at('offer', PICK)(); p.openSheet('service'); } },
+  { id: 'service-off', group: 'Оффер', title: 'Услуга отключена (попап)', figma: '14848:49638', node: '14848:49638', height: 1572, selector: '#sheet-service .sheet > :first-child', apply: p => { at('offer', { ...PICK, service: false })(); p.openSheet('service'); } },
+  { id: 'offer-off', group: 'Оффер', title: 'Принять условия кредита: защита отключена', figma: '14848:51190', node: '14848:51190', height: 844, apply: at('offer', { ...PICK, service: false }) },
+  { id: 'fail-cc', group: 'Услуга отключена', title: 'Не удалось подтвердить условия — предложение кредитной карты', figma: '14848:50859', node: '14848:50859', height: 844, apply: at('fail-cc', { ...PICK, service: false }, ['offer']) },
+  { id: 'fail', group: 'Услуга отключена', title: 'Не удалось подтвердить условия — без предложения', figma: '14848:50848', node: '14848:50848', height: 844, apply: at('fail', { ...PICK, service: false }, ['offer']) },
+  { id: 'last-step', group: 'Услуга включена', title: 'Последний шаг', figma: '435407', node: '14800:7247', height: 844, apply: at('last-step', PICK, ['offer']) },
+  { id: 'last-step-ready', group: 'Услуга включена', title: 'Последний шаг — всё принято', figma: '435408', node: '14800:7289', height: 844, apply: at('last-step', { ...PICK, checks: [true, true, true, true, true] }, ['offer']) },
+  { id: 'myid', group: 'Выдача', title: 'Пожалуйста, улыбнитесь', figma: 'MyID', node: '14800:7278', height: 844, apply: at('myid', PICK, ['offer', 'last-step']) },
+  { id: 'processing', group: 'Выдача', title: 'Обрабатываем ваши данные', figma: '14800:7320', node: '14800:7320', height: 844, apply: at('processing', PICK) },
+  { id: 'activate', group: 'Выдача', title: 'Активируйте кредит', figma: '14800:7329', node: '14800:7329', height: 844, apply: at('activate', PICK) },
+  { id: 'crediting', group: 'Выдача', title: 'Зачисляем кредит на счет', figma: '14800:7343', node: '14800:7343', height: 844, apply: at('crediting', PICK) },
+  { id: 'account', group: 'Выдача', title: 'Деньги на счёте: сумма из калькулятора', figma: '435409', node: '14800:7354', height: 844, apply: p => { at('account', PICK)(); p.openSheet('congrats'); } },
 ]);
 renderCalc(); renderChecks();
 P.start('showcase');
