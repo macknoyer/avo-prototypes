@@ -11,9 +11,9 @@
 <meta name="theme-color" content="#f1f2f5">
 <title>Калькулятор микрозайма 4.0</title>
 <meta name="description" content="Калькулятор микрозайма 4.0: одобренная сумма, ввод суммы, выбор срока. Прототип 1:1 по Figma «Калькулятор 4.0».">
-<link rel="stylesheet" href="kit/tokens.css?v=1795688908">
-<link rel="stylesheet" href="kit/proto.css?v=1795688908">
-<link rel="stylesheet" href="kit/components.css?v=1795688908">
+<link rel="stylesheet" href="kit/tokens.css?v=1796817646">
+<link rel="stylesheet" href="kit/proto.css?v=1796817646">
+<link rel="stylesheet" href="kit/components.css?v=1796817646">
 <style>
   html{--frame-r:30px}
   /* KL_offer */
@@ -65,7 +65,7 @@
   </section>
 </div>
 
-<script src="kit/proto.js?v=1795688908"></script>
+<script src="kit/proto.js?v=1796817646"></script>
 <script>
 const P = Proto;
 const $ = s => document.querySelector(s);
@@ -149,7 +149,7 @@ const set = o => () => { clearTimeout(loadPayments.t); Object.assign(S, { scen: 
 P.states([
   { id: 'default',  group: 'Основной флоу', title: 'Предложение: срок не выбран', figma: '68516:39019', height: 844, apply: set({}) },
   { id: 'term-chosen', group: 'Основной флоу', title: 'Срок выбран (в кадре Figma — по умолчанию)', figma: '68516:39019', node: '68516:39019', height: 844, apply: set({ term: 36 }) },
-  { id: 'keyboard', group: 'Основной флоу', title: 'Ввод суммы после выбора срока', figma: '68516:41004', node: '68516:41004', height: 844, apply: () => { set({ editing: true, term: 36 })(); P.keyboard.show(input); } },
+  { id: 'keyboard', group: 'Основной флоу', title: 'Ввод суммы: срок не выбран, кнопка неактивна (кадр 4.0 обновлён)', figma: '68516:41004', node: '68516:41004', height: 844, apply: () => { set({ editing: true })(); P.keyboard.show(input); } },
   { id: 'loading',  group: 'Сценарии', title: 'Одобрено 2 000 000: пять сроков, загрузка', figma: '68516:39117', node: '68516:39117', height: 1001, apply: () => { set({ scen: 'B', amount: 1000000, term: 36 })(); loadPayments(1500); } },
   { id: 'amount-3m', group: 'Сроки по сумме', title: '3 000 000 → 4 срока', apply: set({ amount: 3000000 }) },
   { id: 'amount-4m', group: 'Сроки по сумме', title: '4 000 000 → 3 срока', apply: set({ amount: 4000000 }) },
