@@ -11,15 +11,15 @@
 <meta name="theme-color" content="#f1f2f5">
 <title>Акцепт микрозайма</title>
 <meta name="description" content="Флоу микрозайма с витрины: «Узнайте свой лимит», расчёт, калькулятор, оффер, последний шаг, MyID, выдача. Прототип 1:1 по Figma «Section 1».">
-<link rel="stylesheet" href="kit/tokens.css?v=1796829682">
-<link rel="stylesheet" href="kit/proto.css?v=1796829682">
-<link rel="stylesheet" href="kit/components.css?v=1796829682">
-<link rel="stylesheet" href="css/start.css?v=1796829682">
-<link rel="stylesheet" href="css/calc.css?v=1796829682">
-<link rel="stylesheet" href="css/offer.css?v=1796829682">
-<link rel="stylesheet" href="css/fail.css?v=1796829682">
-<link rel="stylesheet" href="css/last-step.css?v=1796829682">
-<link rel="stylesheet" href="css/issue.css?v=1796829682">
+<link rel="stylesheet" href="kit/tokens.css?v=1796884884">
+<link rel="stylesheet" href="kit/proto.css?v=1796884884">
+<link rel="stylesheet" href="kit/components.css?v=1796884884">
+<link rel="stylesheet" href="css/start.css?v=1796884884">
+<link rel="stylesheet" href="css/calc.css?v=1796884884">
+<link rel="stylesheet" href="css/offer.css?v=1796884884">
+<link rel="stylesheet" href="css/fail.css?v=1796884884">
+<link rel="stylesheet" href="css/last-step.css?v=1796884884">
+<link rel="stylesheet" href="css/issue.css?v=1796884884">
 <style>html{--frame-r:24px} .is-hidden{display:none!important}</style>
 </head>
 <body>
@@ -572,9 +572,10 @@
 
 </div>
 
-<script src="kit/proto.js?v=1796829682"></script>
+<script src="kit/proto.js?v=1796884884"></script>
 <script>
 const P = Proto;
+const ENTRY = new URLSearchParams(location.search).get('entry') === 'calc' ? 'calc' : 'showcase';
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 
@@ -731,16 +732,18 @@ document.addEventListener('proto:enter', e => {
 });
 P.on('call', () => P.go('crediting'));
 P.on('close-crediting', () => P.go('account', 'fade'));
-P.on('close-flow', () => { reset(); P.reset('showcase'); });
+P.on('close-flow', () => { reset(); P.reset(ENTRY); });
 
 /* ---------- состояния: карта экранов и сверка ---------- */
+// Вход с калькулятора (?entry=calc): ссылка microloan-calc открывает этот же флоу без витрины, L2 и «Рассчитываем…»;
+// «Назад» на калькуляторе никуда не ведёт, после выдачи — снова калькулятор (решение Ника 10.12.2026).
 const reset = o => { Object.assign(S, { amount: APPROVED, term: null, more: false, service: true, loading: false, editing: false, checks: [false, false, false, false, false] }, o || {}); lastValid = S.amount; renderCalc(); renderChecks(); };
-const at = (id, o, before) => () => { reset(o); P.reset('showcase', null); P.go('mz-l2', null); P.go('calc', null); if (before) before.forEach(b => P.go(b, null)); if (id !== 'calc') P.go(id, null); };
+const at = (id, o, before) => () => { reset(o); if (ENTRY === 'calc') P.reset('calc', null); else { P.reset('showcase', null); P.go('mz-l2', null); P.go('calc', null); } if (before) before.forEach(b => P.go(b, null)); if (id !== 'calc') P.go(id, null); };
 // Состояния после калькулятора открываются со стартовой суммой 10 000 000 и сроком 36 месяцев — как в кадре Figma.
 const PICK = { term: 36 };
 // вход на оффер включает услугу, поэтому «отключена» ставим уже на экране — как будто клиент нажал переключатель
 const offOnOffer = () => { S.service = false; renderFlow(); };
-P.states([
+const STATES = [
   { id: 'showcase', group: 'Витрина', title: 'Открыть новый продукт', figma: '14785:8761', node: '14785:8761', height: 941, apply: () => { reset(); P.reset('showcase', null); } },
   { id: 'mz-l2', group: 'Витрина', title: 'Узнайте свой лимит', figma: 'Микрозайм L2', node: '14785:40802', height: 844, apply: () => { reset(); P.reset('showcase', null); P.go('mz-l2', null); } },
   { id: 'calc-wait', group: 'Витрина', title: 'Рассчитываем ваши кредитные возможности', figma: '701 - 67', node: '14785:41263', height: 844, apply: () => { reset(); P.reset('showcase', null); P.go('mz-l2', null); P.go('calc-wait', null); } },
@@ -748,6 +751,8 @@ P.states([
   { id: 'calc-7m', group: 'Выбор суммы', title: 'Сумма 7 000 000: сроки свёрнуты', figma: '14800:8731', node: '14800:8731', height: 844, apply: at('calc', { amount: 7000000 }) },
   { id: 'calc-term', group: 'Выбор суммы', title: 'Сумма 1 000 000: 36 месяцев выбраны, остальные сроки свёрнуты', figma: '14795:41359', node: '14795:41359', height: 844, apply: at('calc', { ...PICK, amount: 1000000 }) },
   { id: 'calc-more', group: 'Выбор суммы', title: 'Сумма 1 000 000: другие предложения раскрыты', figma: '—', height: 844, apply: at('calc', { ...PICK, amount: 1000000, more: true }) },
+  { id: 'calc-keyboard', group: 'Выбор суммы', title: 'Ввод суммы: срок не выбран', figma: '—', height: 844, apply: p => { at('calc', { editing: true })(); p.keyboard.show(input); } },
+  { id: 'calc-loading', group: 'Выбор суммы', title: 'Сумма 7 000 000 введена: платежи загружаются', figma: '—', height: 844, apply: () => { at('calc', { amount: 7000000, more: true })(); loadPayments(1500); } },
   { id: 'offer', group: 'Оффер', title: 'Принять условия кредита: защита от штрафов включена', figma: '14800:6841', node: '14800:6841', height: 1572, apply: at('offer', PICK) },
   { id: 'service', group: 'Оффер', title: 'Услуга «Защита от штрафов» включена (попап)', figma: '14800:7363', node: '14800:7363', height: 1572, selector: '#sheet-service .sheet > :first-child', apply: p => { at('offer', PICK)(); p.openSheet('service'); } },
   { id: 'service-off', group: 'Оффер', title: 'Услуга отключена (попап)', figma: '14848:49638', node: '14848:49638', height: 1572, selector: '#sheet-service .sheet > :first-child', apply: p => { at('offer', PICK)(); offOnOffer(); p.openSheet('service'); } },
@@ -761,9 +766,11 @@ P.states([
   { id: 'activate', group: 'Выдача', title: 'Активируйте кредит', figma: '14800:7329', node: '14800:7329', height: 844, apply: at('activate', PICK) },
   { id: 'crediting', group: 'Выдача', title: 'Зачисляем кредит на счет', figma: '14800:7343', node: '14800:7343', height: 844, apply: at('crediting', PICK) },
   { id: 'account', group: 'Выдача', title: 'Деньги на счёте: сумма из калькулятора', figma: '435409', node: '14800:7354', height: 844, apply: p => { at('account', PICK)(); p.openSheet('congrats'); } },
-]);
+];
+P.states(ENTRY === 'calc' ? STATES.filter(x => x.group !== 'Витрина') : STATES);
+if (ENTRY === 'calc') document.title = 'Калькулятор микрозайма 4.0';
 renderCalc(); renderChecks();
-P.start('showcase');
+P.start(ENTRY);
 </script>
 </body>
 </html>
