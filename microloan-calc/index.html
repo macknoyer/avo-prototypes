@@ -4,187 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Калькулятор">
 <meta name="theme-color" content="#f1f2f5">
 <title>Калькулятор микрозайма 4.0</title>
-<meta name="description" content="Калькулятор микрозайма: одобренная сумма, ввод суммы, выбор срока. Тот же экран, что в полном флоу «Акцепт микрозайма» (mz-accept), Figma Section 2.">
-<link rel="stylesheet" href="kit/tokens.css?v=1796837115">
-<link rel="stylesheet" href="kit/proto.css?v=1796837115">
-<link rel="stylesheet" href="kit/components.css?v=1796837115">
-<style>
-  /* С 09.12.2026 экран 1:1 как калькулятор полного флоу mz-accept (css/calc.css), решение Ника. */
-  html{--frame-r:30px}
-  /* KL_offer */
-  #s-calc .calc-body{display:flex;flex-direction:column;gap:24px;align-items:center;padding:16px 16px 24px}
-  #s-calc .terms{display:flex;flex-direction:column;gap:12px;width:100%}
-  #s-calc .terms-list{display:flex;flex-direction:column;gap:16px;width:100%}
-  #s-calc .group-label{width:100%;font-size:16px;line-height:22px;color:var(--text-neutral-bold600)}
-  /* Button Tertiary · Text-tertiaryColor · Size M (решение Ника 03.12.2026: шрифт меньше, чем L в кадре 14795:41470):
-     Button/Medium 14/20, высота 44, padding 12/0, gap 8, иконка 20 */
-  #s-calc .calc-more{display:flex;gap:8px;align-items:center;justify-content:center;width:100%;height:44px;min-width:60px;padding:12px 0;border-radius:12px;
-    font-size:14px;line-height:20px;font-weight:500;color:var(--text-primary-bold600);white-space:nowrap}
-  #s-calc .calc-more[hidden]{display:none}
-  #s-calc .calc-more img{width:20px;height:20px;flex:none}
-  /* раскрыто: стрелка вверх, по повторному нажатию сроки сворачиваются */
-  #s-calc .calc-more img{transition:transform var(--t2) var(--ease)}
-  #s-calc .calc-more.is-open img{transform:rotate(180deg)}
-  /* Section 2 (14800:8732): подпись «Одобреная сумма» над полем в кадре не видна, место под неё остаётся */
-  #s-calc .input-label{visibility:hidden}
-</style>
-</head>
-<body>
-<div class="device">
-
-  <!-- ============ Ваше предложение — как в полном флоу (Figma Section 2: 14800:8731, 14795:41359) ============ -->
-  <section class="screen" id="s-calc" data-title="Ваше предложение">
-    <header class="appbar">
-      <div class="statusbar"></div>
-      <div class="appbar-actions">
-        <div class="appbar-title title-small-semibold nowrap">Ваше предложение</div>
-        <button class="appbar-left" data-back aria-label="Назад"><img class="ic24" src="assets/chevron-left.svg" alt=""></button>
-      </div>
-    </header>
-    <div class="scroll">
-      <div class="calc-body">
-        <div class="status-colored sc-positive">
-          <img class="ic24" src="assets/money.svg" alt="">
-          <div class="sc-content"><p class="sc-title" id="approved-title">10 000 000 UZS уже одобрены!</p><p class="sc-sub">От 5млн до 10млн акция</p></div>
-        </div>
-        <div class="input">
-          <label class="input-label" for="amount">Одобреная сумма</label>
-          <div class="input-text no-hint">
-            <input id="amount" type="text" inputmode="numeric" data-kb="numeric" autocomplete="off" enterkeyhint="done" maxlength="15" value="10 000 000">
-            <span class="it-icon"><img src="assets/edit.svg" alt=""></span>
-          </div>
-        </div>
-        <div class="terms">
-          <p class="group-label">Срок займа</p>
-          <div class="terms-list" id="terms"></div>
-        </div>
-        <!-- 14795:41470: под кнопкой — все сроки, кроме максимального (решение Ника 02.12.2026) -->
-        <button class="calc-more" id="terms-more" data-act="terms-more"><span>Другие предложения</span><img src="assets/chevron-down.svg" alt=""></button>
-      </div>
-    </div>
-    <div class="footer btn-combo is-white">
-      <div class="btn-combo-buttons">
-        <!-- строка «Вы оформляете микрозайм на сумму …» убрана (решение Ника 26.11.2026), в кадре Figma она есть -->
-        <div class="btn-group-v"><button class="btn btn-l btn-primary" id="get-money" data-act="get-money">Получить деньги</button></div>
-        <p class="checkbox-confirm">Нажимая кнопку {buttonName} я даю согласие на <a>получение кредитного отчета из кредитного бюро</a></p>
-      </div>
-      <div class="home-indicator"></div>
-    </div>
-  </section>
-</div>
-
-<script src="kit/proto.js?v=1796837115"></script>
+<meta name="description" content="Калькулятор микрозайма и весь флоу выдачи после «Получить деньги». Вход с калькулятора в прототип «Акцепт микрозайма» (mz-accept).">
+<!-- С 10.12.2026 (решение Ника) калькулятор ведёт по всему флоу выдачи, до денег на счёте. Флоу один — в mz-accept:
+     эта страница открывает его сразу с калькулятора (?entry=calc), без витрины и L2. Параметры и ссылки на состояния (#@id)
+     передаются как есть. Прежняя версия «только калькулятор» — в истории git репозитория публикации. -->
 <script>
-const P = Proto;
-const $ = s => document.querySelector(s);
-const input = $('#amount');
-
-/* Калькулятор — тот же, что в полном флоу mz-accept (решение Ника 09.12.2026).
-   Стартовая сумма — максимальная сумма оффера, 10 000 000 (решение Ника 25.11.2026).
-   Сроки по сумме — правила «Rule dev» Калькулятора 3.0: 1–2 млн → 36, 24, 12, 6, 3 · 3 млн → 36, 24, 12, 6 · 4 млн → 36, 24, 12 · 7 млн → 36, 24.
-   На максимальной сумме доступен один срок — 36 месяцев (решение Ника 02.12.2026).
-   Платежи кадра: 336 000 и 427 000 на 10 000 000; короткие сроки — в той же пропорции, что в 3.0 (144/307/370/711). */
-const K36 = 336000 / 10000000, K24 = 427000 / 10000000;
-const TERMS = [
-  { m: 36, label: '36 месяцев', k: K36, max: Infinity },
-  { m: 24, label: '24 месяца', k: K24, max: 10000000 },
-  { m: 12, label: '12 месяцев', k: K36 * 307 / 144, max: 4000000 },
-  { m: 6, label: '6 месяцев', k: K36 * 370 / 144, max: 3000000 },
-  { m: 3, label: '3 месяца', k: K36 * 711 / 144, max: 2000000 },
-];
-const APPROVED = 10000000;
-const termsFor = a => a >= APPROVED ? TERMS.slice(0, 1) : TERMS.filter(t => a <= t.max);
-const payFor = (t, a) => Math.round(a * t.k / 1000) * 1000;
-// Срок не предвыбран (решение Ника 18.11.2026), но «Получить деньги» доступна сразу: если срок не выбран, по нажатию
-// отмечается максимальный, 36 месяцев (решение Ника 02.12.2026). Дальше по флоу — оффер, он в прототипе mz-accept.
-// Видна только карточка максимального срока, остальные — под «Другие предложения» (решение Ника 02.12.2026, кадр 14795:41359).
-const S = { amount: APPROVED, term: null, more: false, loading: false, editing: false };
-let lastValid = S.amount;
-
-function render() {
-  if (document.activeElement !== input) input.value = S.amount ? P.fmt(S.amount) : '';
-  const list = termsFor(S.amount);
-  if (S.term && !list.some(t => t.m === S.term)) S.term = null;   // выбранный срок пропал после смены суммы — клиент выбирает заново
-  // TERMS идут от длинного к короткому: первый — максимальный срок. Кнопка раскрывает и сворачивает остальные;
-  // если срок один (максимальная сумма), кнопки нет.
-  if (list.length < 2) S.more = false;
-  const more = $('#terms-more');
-  more.hidden = list.length < 2; more.classList.toggle('is-open', S.more);
-  P.list($('#terms'), S.more ? list : list.slice(0, 1), t => t.m, t => {
-    const on = t.m === S.term && !S.editing;
-    const val = S.loading ? 'sk' : String(payFor(t, S.amount));
-    return `<div class="cwl-concept" data-act="term" data-m="${t.m}">
-      <img class="radio" src="assets/radio-${on ? 'on' : 'off'}.svg" alt="" data-swap="${on}" data-swap-anim="pop">
-      <div class="cc-content">
-        <p class="cc-label">${t.label}</p>
-        <div class="cc-row"><span class="cc-row-label">Ежемесячный платеж</span>
-          <span class="cc-sum" data-swap="${val}"${S.loading ? ' style="visibility:hidden"' : ''}><span class="num">${P.fmt(payFor(t, S.amount))}</span><span class="cur">UZS</span></span>${S.loading ? '<span class="skeleton"></span>' : ''}
-        </div>
-      </div>
-    </div>`;
-  });
-  // «Кнопка становится активной после подгрузки сумм» — Rule dev 3.0
-  $('#get-money').disabled = S.loading;
-}
-
-function loadPayments(ms = 900) {
-  S.loading = true; render();
-  clearTimeout(loadPayments.t); loadPayments.t = setTimeout(() => { S.loading = false; render(); }, ms);
-}
-function applyAmount() { if (!S.amount || S.amount === lastValid) return; lastValid = S.amount; loadPayments(); }
-
-// Ввод суммы: пока клавиатура открыта, срок не выбран (кадр 4.0 68516:41004)
-input.addEventListener('focus', () => { if (!S.editing) { S.editing = true; render(); } });
-// Только цифры, не больше одобренной. «Сроки показываем сразу» (Rule dev 3.0): пересчёт через 0,5 с после последней цифры
-input.addEventListener('input', () => {
-  let v = P.num(input.value); if (v > APPROVED) v = APPROVED;
-  S.amount = v; input.value = v ? P.fmt(v) : '';
-  if (S.term && v && !termsFor(v).some(t => t.m === S.term)) S.term = null;
-  clearTimeout(input._d); input._d = setTimeout(applyAmount, 500);
-});
-// Клавиатура закрыта: пересчёт платежей со скелетоном
-input.addEventListener('proto:done', () => {
-  S.editing = false; clearTimeout(input._d);
-  if (!S.amount) S.amount = lastValid;
-  if (S.amount === lastValid) return render();
-  lastValid = S.amount; loadPayments();
-});
-$('#s-calc .input-text').addEventListener('click', () => input.focus());
-
-P.on('term', el => { S.term = Number(el.dataset.m); render(); });
-// срок не выбран — отмечаем максимальный; следующего экрана в этом прототипе нет (оффер — в mz-accept)
-P.on('get-money', () => {
-  if (S.term) return;
-  S.term = TERMS[0].m; S.editing = false; input.blur(); render();
-});
-P.on('terms-more', () => {
-  S.more = !S.more;
-  // свернули, а выбран спрятанный срок — выбор сбрасываем
-  if (!S.more && S.term && S.term !== termsFor(S.amount)[0].m) S.term = null;
-  render();
-});
-
-const set = o => () => { clearTimeout(loadPayments.t); Object.assign(S, { amount: APPROVED, term: null, more: false, loading: false, editing: false }, o); lastValid = S.amount; render(); P.reset('calc', null); };
-P.states([
-  { id: 'default', group: 'Основной флоу', title: 'Ваше предложение: 10 000 000 — один срок, 36 месяцев, не выбран', figma: '—', height: 844, apply: set({}) },
-  { id: 'term-chosen', group: 'Основной флоу', title: '10 000 000: 36 месяцев выбраны', figma: '—', height: 844, apply: set({ term: 36 }) },
-  { id: 'calc-7m', group: 'Основной флоу', title: 'Сумма 7 000 000: сроки свёрнуты', figma: '14800:8731', node: '14800:8731', height: 844, apply: set({ amount: 7000000 }) },
-  { id: 'calc-term', group: 'Основной флоу', title: 'Сумма 1 000 000: 36 месяцев выбраны, остальные сроки свёрнуты', figma: '14795:41359', node: '14795:41359', height: 844, apply: set({ amount: 1000000, term: 36 }) },
-  { id: 'calc-more', group: 'Основной флоу', title: 'Сумма 1 000 000: другие предложения раскрыты', figma: '—', height: 1001, apply: set({ amount: 1000000, term: 36, more: true }) },
-  { id: 'keyboard', group: 'Ввод суммы', title: 'Ввод суммы: срок не выбран', figma: '—', height: 844, apply: () => { set({ editing: true })(); P.keyboard.show(input); } },
-  { id: 'loading', group: 'Ввод суммы', title: 'Сумма 7 000 000 введена: платежи загружаются', figma: '—', height: 844, apply: () => { set({ amount: 7000000, more: true })(); loadPayments(1500); } },
-  { id: 'amount-3m', group: 'Сроки по сумме', title: '3 000 000 → 4 срока', apply: set({ amount: 3000000, more: true }) },
-  { id: 'amount-4m', group: 'Сроки по сумме', title: '4 000 000 → 3 срока', apply: set({ amount: 4000000, more: true }) },
-  { id: 'amount-7m', group: 'Сроки по сумме', title: '7 000 000 → 2 срока', apply: set({ amount: 7000000, more: true }) },
-]);
-render();
-P.start('calc');
+(function () {
+  var local = /_prototype_microloan-calc/.test(location.pathname);
+  var base = local ? '../2026-11-17_prototype_mz-accept/' : '../mz-accept/';
+  var q = new URLSearchParams(location.search); q.set('entry', 'calc');
+  location.replace(base + 'index.html?' + q.toString() + location.hash);
+})();
 </script>
+</head>
+<body style="margin:0;background:#f1f2f5">
+<p style="font:16px/22px -apple-system,system-ui,sans-serif;padding:24px 16px"><a href="../mz-accept/index.html?entry=calc">Открыть калькулятор микрозайма</a></p>
 </body>
-</html>
